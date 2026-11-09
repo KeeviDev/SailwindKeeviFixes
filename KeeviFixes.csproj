@@ -100,6 +100,7 @@
     <Compile Include="Patches\MenuIslandsPatches.cs" />
     <Compile Include="Patches\HangingYawPatches.cs" />
     <Compile Include="Patches\HungItemRehangPatches.cs" />
+    <Compile Include="Patches\HungStoveItemsPatch.cs" />
     <Compile Include="Patches\InventoryItemsPatches.cs" />
     <Compile Include="Patches\ItemSaveDataPatch.cs" />
     <Compile Include="Patches\ItemSpawnSmokePatches.cs" />

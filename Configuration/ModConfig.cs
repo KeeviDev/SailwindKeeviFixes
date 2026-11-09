@@ -57,6 +57,8 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixHungItemsFalling { get; private set; }
 
+        public static ConfigEntry<bool> FixStovesTakingHungItems { get; private set; }
+
         public static ConfigEntry<bool> FixFocusClick { get; private set; }
 
         public static ConfigEntry<bool> FixLeftoverControlsHint { get; private set; }
@@ -258,6 +260,14 @@ namespace KeeviFixes.Configuration
                 true,
                 new ConfigDescription(
                     "Fixes items falling off hooks after loading a save or coming back to your boat."));
+
+            FixStovesTakingHungItems = config.Bind(
+                HooksSection,
+                "Fix stoves taking hung items",
+                true,
+                new ConfigDescription(
+                    "Fixes pots, kettles and other items hung above a stove or smoker being pulled into it while " +
+                    "you sleep."));
         }
 
         private static void BindInterface(ConfigFile config)

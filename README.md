@@ -24,6 +24,7 @@
 - Loading got stuck or duplicated items when an item or boat in the save could not be loaded.
 - Items hung on ceiling hooks, such as pots or Windicators anemometers, fell off after loading a save or returning to the boat.
 - Hung items slowly rotated relative to the boat while it rocked in waves.
+- Pots and kettles hung above a stove ended up on it after sleeping, or were shown on their hook but could only be picked up on the stove.
 - Small items that fell behind or under nailed furniture, such as a table or a bed, could not be picked up.
 - Items stored in a closed crate could be picked up without opening it in some cases.
 - Items stored in a crate ended up outside it or went missing from it after loading a save or coming back to the boat.
@@ -88,6 +89,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Furniture | Fix reaching behind furniture ¹ | Small items behind or under furniture can be picked up. |
 | Hooks | Fix hung item facing | Hung items stop slowly spinning in waves. |
 | Hooks | Fix hung items falling | Hung items stay on their hooks after loading or coming back. |
+| Hooks | Fix stoves taking hung items | Pots and kettles hung above a stove no longer end up on it unexpectedly. |
 | Interface | Fix focus click | Clicking into the game window no longer drops or uses what you hold. |
 | Interface | Fix leftover controls hint | A ladder, door or button no longer shows the controls hint of the item you hold, or of the last thing you looked at. |
 | Interface | Fix stuck clicks | The map and other items no longer stay selected after charting or menus. |
