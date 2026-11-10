@@ -1,5 +1,9 @@
 # Changelog
 
+### Changed
+
+- "Fix warehouse yard" now also takes goods you load into the cart off the warehouse yard's list, so the trade book and mods that list the yard's goods no longer show them after you take them out elsewhere
+
 ### Fixed
 
 - Pots and kettles hung above a stove no longer end up on it while you sleep, or show on their hook while they can only be picked up on the stove ("Fix stoves taking hung items" in "Hooks")
