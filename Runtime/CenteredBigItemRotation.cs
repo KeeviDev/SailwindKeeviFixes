@@ -6,8 +6,9 @@ using UnityEngine;
 namespace KeeviFixes.Runtime
 {
     /// <summary>
-    /// Keeps the center of a held big item's own mesh in place whenever its rotation in the hand changes, so the item
-    /// turns around that center instead of around its pivot, and shows the item's hold text at that center.
+    /// Keeps the center of the own mesh of a held item placed as a big item in place whenever its rotation in the hand
+    /// changes, so the item turns around that center instead of around its pivot, and shows the item's hold text at
+    /// that center.
     /// </summary>
     internal sealed class CenteredBigItemRotation
     {
@@ -36,15 +37,18 @@ namespace KeeviFixes.Runtime
         }
 
         /// <summary>
-        /// Moves the big item <paramref name="holder"/> holds, together with the positions the holder keeps for it,
-        /// so that any change of its rotation in the hand since the previous call turns it around its center, and moves
-        /// the hold text shown for the item this frame to that center. The first call for a newly held big item only
-        /// starts tracking it. Must run after the holder has positioned the item and shown its hold text for the frame.
+        /// Moves the item <paramref name="holder"/> holds and places as a big item, together with the positions the
+        /// holder keeps for it, so that any change of its rotation in the hand since the previous call turns it around
+        /// its center, and moves the hold text shown for the item this frame to that center. The first call for an item
+        /// newly placed as a big item only starts tracking it. Must run after the holder has positioned the item and
+        /// shown its hold text for the frame.
         /// </summary>
         public static void KeepHeldItemCentered(GoPointer holder)
         {
             PickupableItem heldItem = holder.GetHeldItem();
-            if (heldItem == null || !heldItem.big || !FixGuard.IsOn(ModConfig.FixRotationCenter))
+            if (heldItem == null
+                || !BigItemPlacement.IsPlacedAsBig(heldItem)
+                || !FixGuard.IsOn(ModConfig.FixRotationCenter))
             {
                 TrackedByHolder.Remove(holder);
                 return;
