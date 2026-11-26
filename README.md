@@ -2,7 +2,7 @@
 
 # Keevi Fixes
 
-**Keevi Fixes** is a collection of fixes for bugs and rough edges in the base game of Sailwind. Each fix addresses one specific problem, is enabled by default and can be turned off separately in the settings.
+**Keevi Fixes** is a collection of fixes for bugs and rough edges in the base game of Sailwind. Every fix is enabled by default and can be turned off separately in the settings; some fixes cover several related bugs.
 
 ## What it fixes
 
@@ -79,7 +79,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Big Items | Fix carried items vanishing ² | Big items no longer vanish while you carry them. |
 | Big Items | Fix rotation center | Big items turn around their middle, and their name and controls hint show there. |
 | Boats | Fix bilge pump handle | Pausing no longer breaks the bilge pump handle. |
-| Boats | Fix moored boats coming loose | Moored boats stay tied after loading or coming back. |
+| Boats | Fix moored boats coming loose ³ | Moored boats stay tied after loading or coming back. |
 | Boats | Fix mooring line length | Mooring lines keep the length you gave them. |
 | Crates | Fix items falling out of crates | Items stay in their crate after loading or coming back. |
 | Crates | Fix reaching into crates | No taking items out of a closed crate without opening it. |
@@ -110,3 +110,5 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 ¹ "Fix reaching behind furniture" requires "Fix reaching into crates" and "Fix items falling out of crates" to be enabled.
 
 ² Changes to "Fix carried items vanishing" and "Fix sound direction" take effect when the game starts.
+
+³ "Fix moored boats coming loose" can't tie back boats that already came loose and were saved that way. Moor them again, and the fix keeps them tied from then on while it is on.
