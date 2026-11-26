@@ -6,6 +6,10 @@
 - "Fix rotation center" now uses a new way to decide which items it affects
 - "Fix failed saves and loads" is split into "Fix failed saves" and "Fix failed loads"; "Fix failed loads" keeps the value you set for the old setting
 
+### Removed
+
+- "Fix reaching into crates": since v0.41 the game itself keeps items in a closed crate out of reach
+
 ### Fixed
 
 - Pots and kettles hung above a stove no longer end up on it while you sleep, or show on their hook while they can only be picked up on the stove ("Fix stoves taking hung items" in "Hooks")

@@ -43,8 +43,6 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixItemsFallingOutOfCrates { get; private set; }
 
-        public static ConfigEntry<bool> FixReachingIntoCrates { get; private set; }
-
         public static ConfigEntry<bool> FixStovesTakingCrateItems { get; private set; }
 
         public static ConfigEntry<bool> FixFishingRodsTurning { get; private set; }
@@ -110,7 +108,7 @@ namespace KeeviFixes.Configuration
             BindSound(config);
             BindTrade(config);
             BindWallAttachment(config);
-            KeepFurnitureReachDependentOnCrateFixes();
+            KeepFurnitureReachDependentOnCrateFix();
         }
 
         private static void BindAllItems(ConfigFile config)
@@ -205,12 +203,7 @@ namespace KeeviFixes.Configuration
                     "Fixes items stored in a crate or other storage ending up outside it or missing from it after " +
                     "loading a save or coming back to your boat."));
 
-            FixReachingIntoCrates = config.Bind(
-                CratesSection,
-                "Fix reaching into crates",
-                true,
-                new ConfigDescription(
-                    "Fixes picking up items stored in a crate or other storage without opening it."));
+            LegacyConfig.Remove(config, new ConfigDefinition(CratesSection, "Fix reaching into crates"));
 
             FixStovesTakingCrateItems = config.Bind(
                 CratesSection,
@@ -244,8 +237,7 @@ namespace KeeviFixes.Configuration
                 true,
                 new ConfigDescription(
                     "Lets you pick up small items behind or under nailed furniture, such as a cup that fell behind a " +
-                    "table or under a bed. Needs \"Fix reaching into crates\" and \"Fix items falling out of " +
-                    "crates\" turned on."));
+                    "table or under a bed. Needs \"Fix items falling out of crates\" turned on."));
         }
 
         private static void BindHooks(ConfigFile config)
@@ -430,33 +422,26 @@ namespace KeeviFixes.Configuration
         }
 
         /// <summary>
-        /// Keeps <see cref="FixReachingBehindFurniture"/> on only while <see cref="FixReachingIntoCrates"/> and
-        /// <see cref="FixItemsFallingOutOfCrates"/> are on: turning either crate setting off turns the furniture
-        /// setting off, and turning the furniture setting on turns both crate settings on.
+        /// Keeps <see cref="FixReachingBehindFurniture"/> on only while <see cref="FixItemsFallingOutOfCrates"/> is
+        /// on: turning the crate setting off turns the furniture setting off, and turning the furniture setting on
+        /// turns the crate setting on.
         /// </summary>
-        private static void KeepFurnitureReachDependentOnCrateFixes()
+        private static void KeepFurnitureReachDependentOnCrateFix()
         {
-            DisableFurnitureReachWithoutCrateFixes();
+            DisableFurnitureReachWithoutCrateFix();
 
-            FixReachingIntoCrates.SettingChanged += (sender, args) => DisableFurnitureReachWithoutCrateFixes();
-            FixItemsFallingOutOfCrates.SettingChanged += (sender, args) => DisableFurnitureReachWithoutCrateFixes();
+            FixItemsFallingOutOfCrates.SettingChanged += (sender, args) => DisableFurnitureReachWithoutCrateFix();
 
             FixReachingBehindFurniture.SettingChanged += (sender, args) =>
             {
-                if (!FixReachingBehindFurniture.Value)
-                    return;
-
-                if (!FixReachingIntoCrates.Value)
-                    FixReachingIntoCrates.Value = true;
-                if (!FixItemsFallingOutOfCrates.Value)
+                if (FixReachingBehindFurniture.Value && !FixItemsFallingOutOfCrates.Value)
                     FixItemsFallingOutOfCrates.Value = true;
             };
         }
 
-        private static void DisableFurnitureReachWithoutCrateFixes()
+        private static void DisableFurnitureReachWithoutCrateFix()
         {
-            if (FixReachingBehindFurniture.Value
-                && (!FixReachingIntoCrates.Value || !FixItemsFallingOutOfCrates.Value))
+            if (FixReachingBehindFurniture.Value && !FixItemsFallingOutOfCrates.Value)
                 FixReachingBehindFurniture.Value = false;
         }
     }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using KeeviFixes.Configuration;
-using KeeviFixes.Patches;
 using UnityEngine;
 
 namespace KeeviFixes.Runtime
@@ -15,7 +14,7 @@ namespace KeeviFixes.Runtime
     internal static class FurnitureReach
     {
         /// <summary>The game's look ray layers.</summary>
-        private const int LookLayers = -604165;
+        private const int LookLayers = -67713029;
 
         /// <summary>Length, in metres, of the game's look ray.</summary>
         private const float LookDistance = 1.8f;
@@ -138,7 +137,7 @@ namespace KeeviFixes.Runtime
         private static ShipItem FindItemBehind(Ray ray, out RaycastHit itemHit)
         {
             itemHit = default(RaycastHit);
-            int count = Physics.RaycastNonAlloc(ray, Hits, LookDistance, LookRayPatch.ReachableLayers(LookLayers));
+            int count = Physics.RaycastNonAlloc(ray, Hits, LookDistance, LookLayers);
             SortByDistance(count);
 
             for (int i = 0; i < count; i++)

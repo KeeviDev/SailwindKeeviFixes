@@ -26,7 +26,6 @@
 - Hung items slowly rotated relative to the boat while it rocked in waves.
 - Pots and kettles hung above a stove ended up on it after sleeping, or were shown on their hook but could only be picked up on the stove.
 - Small items that fell behind or under nailed furniture, such as a table or a bed, could not be picked up.
-- Items stored in a closed crate could be picked up without opening it in some cases.
 - Items stored in a crate ended up outside it or went missing from it after loading a save or coming back to the boat.
 - Food and firewood in an open crate could be pulled into a nearby stove or smoker.
 - Items picked up on an island vanished from the inventory after sailing away.
@@ -82,7 +81,6 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Boats | Fix moored boats coming loose ³ | Moored boats stay tied after loading or coming back. |
 | Boats | Fix mooring line length | Mooring lines keep the length you gave them. |
 | Crates | Fix items falling out of crates | Items stay in their crate after loading or coming back. |
-| Crates | Fix reaching into crates | No taking items out of a closed crate without opening it. |
 | Crates | Fix stoves taking crate items | Stoves no longer take food and firewood from an open crate. |
 | Fishing | Fix fishing rods turning | Rods on hooks or the deck stay in place when a fish bites. |
 | Furniture | Fix charting kit placement | The charting kit goes on tables and other furniture. |
@@ -108,7 +106,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Wall Attachment | Fix preview mismatch | On a moving boat, the preview of items that attach to walls stays steady, and they land where it shows. |
 | Wall Attachment | Fix throwing | Items that attach to walls are thrown, not hung on a wall, when you press the throw button. |
 
-¹ "Fix reaching behind furniture" requires "Fix reaching into crates" and "Fix items falling out of crates" to be enabled.
+¹ "Fix reaching behind furniture" requires "Fix items falling out of crates" to be enabled.
 
 ² Changes to "Fix carried items vanishing" and "Fix sound direction" take effect when the game starts.
 
