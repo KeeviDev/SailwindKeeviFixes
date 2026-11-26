@@ -6,7 +6,7 @@ namespace KeeviFixes.Patches
 {
     /// <summary>
     /// Keeps an item's save data when a patch on the game's save data step throws after the game has built it, while
-    /// <see cref="ModConfig.FixFailedSavesAndLoads"/> is on.
+    /// <see cref="ModConfig.FixFailedSaves"/> is on.
     /// </summary>
     [HarmonyPatch(typeof(SaveablePrefab), nameof(SaveablePrefab.PrepareSaveData))]
     internal static class ItemSaveDataPatch
@@ -31,7 +31,7 @@ namespace KeeviFixes.Patches
         /// </summary>
         private static Exception Finalizer(Exception __exception, SavePrefabData __result, SaveablePrefab __instance)
         {
-            if (__exception == null || __result == null || !FixGuard.IsOn(ModConfig.FixFailedSavesAndLoads))
+            if (__exception == null || __result == null || !FixGuard.IsOn(ModConfig.FixFailedSaves))
                 return __exception;
 
             try
@@ -44,7 +44,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixFailedSavesAndLoads, ex);
+                FixGuard.Stop(ModConfig.FixFailedSaves, ex);
                 return __exception;
             }
         }

@@ -38,7 +38,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixFailedSavesAndLoads, ex);
+                FixGuard.Stop(ModConfig.FixFailedSaves, ex);
             }
         }
 
@@ -52,7 +52,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixFailedSavesAndLoads, ex);
+                FixGuard.Stop(ModConfig.FixFailedSaves, ex);
             }
         }
     }

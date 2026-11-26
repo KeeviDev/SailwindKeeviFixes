@@ -71,7 +71,9 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixMapDrawingsDisappearing { get; private set; }
 
-        public static ConfigEntry<bool> FixFailedSavesAndLoads { get; private set; }
+        public static ConfigEntry<bool> FixFailedLoads { get; private set; }
+
+        public static ConfigEntry<bool> FixFailedSaves { get; private set; }
 
         public static ConfigEntry<bool> FixMenuIslandsStayingLoaded { get; private set; }
 
@@ -325,14 +327,22 @@ namespace KeeviFixes.Configuration
 
         private static void BindSavingAndLoading(ConfigFile config)
         {
-            FixFailedSavesAndLoads = config.Bind(
+            FixFailedLoads = config.Bind(
                 SavingAndLoadingSection,
-                "Fix failed saves and loads",
+                "Fix failed loads",
                 true,
                 new ConfigDescription(
-                    "Fixes saving silently stopping, and loading getting stuck or duplicating items, when " +
-                    "something in the save can't be saved or loaded, such as an item or boat from a mod you " +
-                    "removed."));
+                    "Fixes loading getting stuck or duplicating items when something in the save can't be loaded."));
+            LegacyConfig.CarryOver(
+                config,
+                new ConfigDefinition(SavingAndLoadingSection, "Fix failed saves and loads"),
+                FixFailedLoads);
+
+            FixFailedSaves = config.Bind(
+                SavingAndLoadingSection,
+                "Fix failed saves",
+                true,
+                new ConfigDescription("Fixes saving silently stopping when an item can't be saved."));
 
             FixMenuIslandsStayingLoaded = config.Bind(
                 SavingAndLoadingSection,

@@ -47,7 +47,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixFailedSavesAndLoads, ex);
+                FixGuard.Stop(ModConfig.FixFailedLoads, ex);
             }
         }
 
@@ -61,7 +61,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixFailedSavesAndLoads, ex);
+                FixGuard.Stop(ModConfig.FixFailedLoads, ex);
             }
         }
 
@@ -70,7 +70,7 @@ namespace KeeviFixes.Patches
         [HarmonyPatch(typeof(SaveablePrefab), nameof(SaveablePrefab.Load))]
         private static Exception AfterLoad(SaveablePrefab __instance, Exception __exception)
         {
-            if (__exception == null || !FixGuard.IsOn(ModConfig.FixFailedSavesAndLoads))
+            if (__exception == null || !FixGuard.IsOn(ModConfig.FixFailedLoads))
                 return __exception;
 
             try
@@ -80,7 +80,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixFailedSavesAndLoads, ex);
+                FixGuard.Stop(ModConfig.FixFailedLoads, ex);
                 return __exception;
             }
         }

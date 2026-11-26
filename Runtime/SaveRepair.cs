@@ -9,7 +9,7 @@ using UnityEngine;
 namespace KeeviFixes.Runtime
 {
     /// <summary>
-    /// Keeps a save loading when parts of it can't be created, while <see cref="ModConfig.FixFailedSavesAndLoads"/>
+    /// Keeps a save loading when parts of it can't be created, while <see cref="ModConfig.FixFailedLoads"/>
     /// is on.
     /// </summary>
     internal static class SaveRepair
@@ -35,7 +35,7 @@ namespace KeeviFixes.Runtime
         {
             loadReport = new SaveRepairReport();
             heldItems = new List<SavePrefabData>();
-            if (!FixGuard.IsOn(ModConfig.FixFailedSavesAndLoads))
+            if (!FixGuard.IsOn(ModConfig.FixFailedLoads))
                 return loadReport;
 
             if (save.savedObjects != null)
@@ -69,7 +69,7 @@ namespace KeeviFixes.Runtime
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixFailedSavesAndLoads, ex);
+                FixGuard.Stop(ModConfig.FixFailedLoads, ex);
             }
 
             SaveRepairNotice.Show(report);
@@ -81,7 +81,7 @@ namespace KeeviFixes.Runtime
         /// </summary>
         public static void RepairCache(BoatLocalItems owner, List<SavePrefabData> cachedItems)
         {
-            if (cachedItems == null || !FixGuard.IsOn(ModConfig.FixFailedSavesAndLoads))
+            if (cachedItems == null || !FixGuard.IsOn(ModConfig.FixFailedLoads))
                 return;
 
             var loaded = new HashSet<long>(SaveLoadManager.instance.GetCurrentPrefabs()

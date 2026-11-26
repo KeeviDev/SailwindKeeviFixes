@@ -96,7 +96,8 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Knives | Fix boat shaking when cutting | Cutting no longer shakes the boat. |
 | Knives | Fix cut piece placement | Cut pieces no longer fly apart or fall through the deck. |
 | Maps | Fix map drawings disappearing | Drawings no longer disappear from maps. |
-| Saving and Loading | Fix failed saves and loads | Saving and loading keep working when an item can't be saved or loaded. |
+| Saving and Loading | Fix failed loads | Loading keeps working when an item or boat in the save can't be loaded. |
+| Saving and Loading | Fix failed saves | Saving keeps working when an item can't be saved. |
 | Saving and Loading | Fix menu islands staying loaded | Lighter end of loading, without sounds no one can hear. |
 | Small Items | Fix inventory items vanishing | Items in your inventory no longer vanish after sailing away. |
 | Small Items | Fix smoke on item spawn | Food, pipes, pots and kettles no longer puff smoke when they appear. |

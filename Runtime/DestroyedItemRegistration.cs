@@ -6,7 +6,7 @@ namespace KeeviFixes.Runtime
 {
     /// <summary>
     /// Removes items destroyed while still registered to save from saving, while
-    /// <see cref="ModConfig.FixFailedSavesAndLoads"/> is on.
+    /// <see cref="ModConfig.FixFailedSaves"/> is on.
     /// </summary>
     internal static class DestroyedItemRegistration
     {
@@ -28,14 +28,14 @@ namespace KeeviFixes.Runtime
         /// <summary>Marks <paramref name="saveable"/> as no longer registered to save.</summary>
         public static void OnUnregistered(SaveablePrefab saveable)
         {
-            if (FixGuard.IsOn(ModConfig.FixFailedSavesAndLoads))
+            if (FixGuard.IsOn(ModConfig.FixFailedSaves))
                 Registered(saveable) = false;
         }
 
         /// <summary>Removes the destroyed <paramref name="item"/> from saving.</summary>
         public static void OnDestroyed(ShipItem item)
         {
-            if (!FixGuard.IsOn(ModConfig.FixFailedSavesAndLoads))
+            if (!FixGuard.IsOn(ModConfig.FixFailedSaves))
                 return;
 
             SaveablePrefab saveable = item.Getsaveable();

@@ -6,7 +6,7 @@ using KeeviFixes.Configuration;
 namespace KeeviFixes.Patches
 {
     /// <summary>
-    /// Lets the game save again after a save throws, while <see cref="ModConfig.FixFailedSavesAndLoads"/> is on.
+    /// Lets the game save again after a save throws, while <see cref="ModConfig.FixFailedSaves"/> is on.
     /// </summary>
     [HarmonyPatch]
     internal static class FailedSavePatch
@@ -39,7 +39,7 @@ namespace KeeviFixes.Patches
         private static Exception Finalizer(Exception __exception)
         {
             if (__exception == null || SaveLoadManager.instance == null
-                || !FixGuard.IsOn(ModConfig.FixFailedSavesAndLoads))
+                || !FixGuard.IsOn(ModConfig.FixFailedSaves))
                 return __exception;
 
             Saving(SaveLoadManager.instance) = false;

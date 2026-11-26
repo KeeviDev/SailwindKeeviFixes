@@ -4,6 +4,7 @@
 
 - "Fix warehouse yard" now also takes goods you load into the cart off the warehouse yard's list, so the trade book and mods that list the yard's goods no longer show them after you take them out elsewhere
 - "Fix rotation center" now uses a new way to decide which items it affects
+- "Fix failed saves and loads" is split into "Fix failed saves" and "Fix failed loads"; "Fix failed loads" keeps the value you set for the old setting
 
 ### Fixed
 
