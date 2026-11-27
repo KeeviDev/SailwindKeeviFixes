@@ -17,6 +17,8 @@ namespace KeeviFixes.Patches
             nameof(Physics.Raycast),
             new[] { typeof(Ray), typeof(RaycastHit).MakeByRefType(), typeof(float), typeof(int) });
 
+        private static GoPointer castingHolder;
+
         /// <summary>
         /// Skips this patch, with a warning, when the game lacks the look raycast; warns when the boat wall members
         /// are missing.
@@ -27,7 +29,7 @@ namespace KeeviFixes.Patches
             {
                 Plugin.Log.LogWarning(
                     "Could not find the look raycast - the game may have updated. " +
-                    "Items behind boat walls may still be reachable.");
+                    "Items behind boat walls may still be reachable, and items you place on furniture may jitter.");
                 return false;
             }
 
@@ -42,39 +44,40 @@ namespace KeeviFixes.Patches
             return true;
         }
 
+        private static void Prefix(GoPointer __instance)
+        {
+            castingHolder = __instance;
+        }
+
+        private static void Finalizer()
+        {
+            castingHolder = null;
+        }
+
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             MethodInfo replacement = AccessTools.Method(typeof(LookRayPatch), nameof(Raycast));
             var codes = new List<CodeInstruction>(instructions);
-            bool patched = false;
-
-            foreach (CodeInstruction code in codes)
+            int index = codes.FindIndex(code => code.Calls(VanillaRaycast));
+            if (index >= 0)
             {
-                if (code.Calls(VanillaRaycast))
-                {
-                    code.operand = replacement;
-                    patched = true;
-                    break;
-                }
+                codes[index].operand = replacement;
+                return codes;
             }
 
-            if (!patched)
-            {
-                Plugin.Log.LogError(
-                    "Could not find the look raycast to patch in GoPointer.DoRaycast - the game may have updated. " +
-                    "Items behind boat walls may still be reachable.");
-            }
-
+            Plugin.Log.LogError(
+                "Could not find the look raycast to patch in GoPointer.DoRaycast - the game may have updated. " +
+                "Items behind boat walls may still be reachable, and items you place on furniture may jitter.");
             return codes;
         }
 
         /// <summary>
-        /// Casts the game's look ray, stopping at boat walls while that setting is on. Returns whether the ray hit
-        /// anything.
+        /// Casts the look ray of the pointer whose look ray is being cast, past the item it holds and stopping at boat
+        /// walls while those settings are on. Returns whether the ray hit anything.
         /// </summary>
         private static bool Raycast(Ray ray, out RaycastHit hit, float maxDistance, int layerMask)
         {
-            bool found = Physics.Raycast(ray, out hit, maxDistance, layerMask);
+            bool found = HeldItemLook.Raycast(ray, out hit, maxDistance, layerMask, castingHolder);
             if (!found || !BoatWalls.IsSupported || !FixGuard.IsOn(ModConfig.FixReachingThroughWalls))
                 return found;
 

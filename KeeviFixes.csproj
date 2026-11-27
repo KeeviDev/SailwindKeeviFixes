@@ -137,6 +137,7 @@
     <Compile Include="Runtime\FocusClick.cs" />
     <Compile Include="Runtime\FurnitureReach.cs" />
     <Compile Include="Runtime\GoPointerFields.cs" />
+    <Compile Include="Runtime\HeldItemLook.cs" />
     <Compile Include="Runtime\HeldItemScrollGate.cs" />
     <Compile Include="Runtime\HungItemRehang.cs" />
     <Compile Include="Runtime\InventoryItems.cs" />

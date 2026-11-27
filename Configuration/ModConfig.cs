@@ -49,6 +49,8 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixChartingKitPlacement { get; private set; }
 
+        public static ConfigEntry<bool> FixPlacementJitter { get; private set; }
+
         public static ConfigEntry<bool> FixReachingBehindFurniture { get; private set; }
 
         public static ConfigEntry<bool> FixHungItemFacing { get; private set; }
@@ -232,6 +234,14 @@ namespace KeeviFixes.Configuration
                 "Fix charting kit placement",
                 true,
                 new ConfigDescription("Fixes being unable to put the charting kit on tables and other furniture."));
+
+            FixPlacementJitter = config.Bind(
+                FurnitureSection,
+                "Fix placement jitter",
+                true,
+                new ConfigDescription(
+                    "Fixes the look ray hitting the parts of the item you hold, which makes the item jitter when " +
+                    "you place it on furniture and blocks what you look at behind it."));
 
             FixReachingBehindFurniture = config.Bind(
                 FurnitureSection,

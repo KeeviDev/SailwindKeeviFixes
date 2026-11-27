@@ -26,6 +26,7 @@
 - Hung items slowly rotated relative to the boat while it rocked in waves.
 - Pots and kettles hung above a stove ended up on it after sleeping, or were shown on their hook but could only be picked up on the stove.
 - Small items that fell behind or under nailed furniture, such as a table or a bed, could not be picked up.
+- Items jittered in some cases when placed on furniture, because the look ray hit their parts.
 - Items stored in a crate ended up outside it or went missing from it after loading a save or coming back to the boat.
 - Food and firewood in an open crate could be pulled into a nearby stove or smoker.
 - Items picked up on an island vanished from the inventory after sailing away.
@@ -85,6 +86,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Crates | Fix stoves taking crate items | Stoves no longer take food and firewood from an open crate. |
 | Fishing | Fix fishing rods turning | Rods on hooks or the deck stay in place when a fish bites. |
 | Furniture | Fix charting kit placement | The charting kit goes on tables and other furniture. |
+| Furniture | Fix placement jitter | Items no longer jitter when you place them on furniture. |
 | Furniture | Fix reaching behind furniture ¹ | Small items behind or under furniture can be picked up. |
 | Hooks | Fix hung item facing | Hung items stop slowly spinning in waves. |
 | Hooks | Fix hung items falling | Hung items stay on their hooks after loading or coming back. |
