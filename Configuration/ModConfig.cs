@@ -59,6 +59,8 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixFocusClick { get; private set; }
 
+        public static ConfigEntry<bool> FixHeldItemTurningInMenus { get; private set; }
+
         public static ConfigEntry<bool> FixLeftoverControlsHint { get; private set; }
 
         public static ConfigEntry<bool> FixStuckClicks { get; private set; }
@@ -273,6 +275,14 @@ namespace KeeviFixes.Configuration
                 new ConfigDescription(
                     "Fixes the click that switches to the game window acting in game, such as dropping the item you " +
                     "hold."));
+
+            FixHeldItemTurningInMenus = config.Bind(
+                InterfaceSection,
+                "Fix held item turning in menus",
+                true,
+                new ConfigDescription(
+                    "Fixes the scroll wheel turning or moving the item you hold while you are in a menu or the map " +
+                    "view."));
 
             FixLeftoverControlsHint = config.Bind(
                 InterfaceSection,

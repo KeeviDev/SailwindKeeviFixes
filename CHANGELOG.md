@@ -13,6 +13,7 @@
 ### Fixed
 
 - Pots and kettles hung above a stove no longer end up on it while you sleep, or show on their hook while they can only be picked up on the stove ("Fix stoves taking hung items" in "Hooks")
+- The item you hold no longer turns or moves when you scroll in a menu or the map view, such as the charting kit while you zoom the map ("Fix held item turning in menus" in "Interface")
 
 ## [1.1.0] - 2026-11-09
 

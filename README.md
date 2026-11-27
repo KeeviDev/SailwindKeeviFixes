@@ -39,6 +39,7 @@
 - The charting kit could not be placed on tables and other furniture.
 - Big items may vanish in some cases while being carried.
 - The controls hint of the held item, or of the last thing looked at, showed on a ladder, door or anything else looked at.
+- Scrolling in a menu or the map view turned or moved the held item, such as the charting kit while zooming the map.
 - The islands shown in the main menu stayed loaded while a save loaded, adding work and sounds no one could hear to the end of loading.
 - Pausing while operating the bilge pump knocked its handle off its axis.
 
@@ -89,6 +90,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Hooks | Fix hung items falling | Hung items stay on their hooks after loading or coming back. |
 | Hooks | Fix stoves taking hung items | Pots and kettles hung above a stove no longer end up on it unexpectedly. |
 | Interface | Fix focus click | Clicking into the game window no longer drops or uses what you hold. |
+| Interface | Fix held item turning in menus | Scrolling in a menu or the map view no longer turns or moves the item you hold. |
 | Interface | Fix leftover controls hint | A ladder, door or button no longer shows the controls hint of the item you hold, or of the last thing you looked at. |
 | Interface | Fix stuck clicks | The map and other items no longer stay selected after charting or menus. |
 | Knives | Fix boat shaking when cutting | Cutting no longer shakes the boat. |
