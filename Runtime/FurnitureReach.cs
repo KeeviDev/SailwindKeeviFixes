@@ -137,7 +137,7 @@ namespace KeeviFixes.Runtime
         private static ShipItem FindItemBehind(Ray ray, out RaycastHit itemHit)
         {
             itemHit = default(RaycastHit);
-            int count = Physics.RaycastNonAlloc(ray, Hits, LookDistance, LookLayers);
+            int count = LookRay.CastAll(ray, LookDistance, LookLayers, Hits);
             SortByDistance(count);
 
             for (int i = 0; i < count; i++)

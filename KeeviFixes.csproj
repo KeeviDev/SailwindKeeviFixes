@@ -77,9 +77,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Configuration\AimingFixMode.cs" />
     <Compile Include="Configuration\FixGuard.cs" />
     <Compile Include="Configuration\LegacyConfig.cs" />
     <Compile Include="Configuration\ModConfig.cs" />
+    <Compile Include="Patches\AimingPlacementPatch.cs" />
     <Compile Include="Patches\BigContainerDrinkingPatches.cs" />
     <Compile Include="Patches\BigItemHintPatches.cs" />
     <Compile Include="Patches\BigItemPlacementPatch.cs" />
@@ -124,6 +126,7 @@
     <Compile Include="Patches\WarehouseYardExitPatches.cs" />
     <Compile Include="Plugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Runtime\AimingPlacement.cs" />
     <Compile Include="Runtime\BigContainerDrinking.cs" />
     <Compile Include="Runtime\BigItemCenter.cs" />
     <Compile Include="Runtime\BigItemHint.cs" />
@@ -141,12 +144,14 @@
     <Compile Include="Runtime\HeldItemScrollGate.cs" />
     <Compile Include="Runtime\HungItemRehang.cs" />
     <Compile Include="Runtime\InventoryItems.cs" />
+    <Compile Include="Runtime\LookRay.cs" />
     <Compile Include="Runtime\MenuIslands.cs" />
     <Compile Include="Runtime\MooredBoat.cs" />
     <Compile Include="Runtime\MooringLineFields.cs" />
     <Compile Include="Runtime\MooringLineLength.cs" />
     <Compile Include="Runtime\MooringLineSave.cs" />
     <Compile Include="Runtime\MooringRetie.cs" />
+    <Compile Include="Runtime\MovingBoatLook.cs" />
     <Compile Include="Runtime\SaveRepair.cs" />
     <Compile Include="Runtime\SaveRepairNotice.cs" />
     <Compile Include="Runtime\SaveRepairReport.cs" />

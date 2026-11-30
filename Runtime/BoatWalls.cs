@@ -191,11 +191,13 @@ namespace KeeviFixes.Runtime
             return farthest;
         }
 
-        /// <summary>Returns the centre of the item's collider, or its pivot when it has none.</summary>
+        /// <summary>Returns where the centre of the item's collider is drawn, or its pivot when it has none.</summary>
         private static Vector3 Centre(ShipItem item)
         {
             Collider collider = item.GetComponent<Collider>();
-            return collider != null ? collider.bounds.center : item.transform.position;
+            return collider != null
+                ? MovingBoatLook.ToDrawn(collider, collider.bounds.center)
+                : item.transform.position;
         }
 
         private static Vector3 ToWalk(Transform boat, Transform walk, Vector3 worldPoint)

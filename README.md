@@ -13,6 +13,7 @@
 - An item picked up directly in front of another item could not be dropped or thrown until the player looked away.
 - Climbing a boat ladder, or releasing any other button after it stopped being targeted, dropped the held item.
 - On a moving boat, the preview of items that attach to walls jittered, and the items landed away from where it showed.
+- On a moving boat, it could be hard to aim the look ray at the right item: it could miss the item or pick the wrong one.
 - Items that attach to walls could not be put on a free spot of a wall when the item in hand touched something.
 - Items that attach to walls were hung on a wall instead of thrown when pressing the throw button.
 - Items could be picked up and used through boat walls, decks and ceilings.
@@ -72,6 +73,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 
 | Section | Setting | What it fixes |
 |---|---|---|
+| All Items | Fix aiming on moving boats | On a moving boat, the item you look at stays selected. |
 | All Items | Fix dropping after pickup | Items picked up in front of others can be dropped right away. |
 | All Items | Fix dropping while interacting | Climbing a ladder or pressing a button no longer drops what you hold. |
 | All Items | Fix reaching through walls | No picking up or using items through boat walls, decks and ceilings. |

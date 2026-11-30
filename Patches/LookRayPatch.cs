@@ -29,7 +29,8 @@ namespace KeeviFixes.Patches
             {
                 Plugin.Log.LogWarning(
                     "Could not find the look raycast - the game may have updated. " +
-                    "Items behind boat walls may still be reachable, and items you place on furniture may jitter.");
+                    "Items behind boat walls may still be reachable, items you place on furniture may jitter, " +
+                    "and the look may miss items on a moving boat.");
                 return false;
             }
 
@@ -67,17 +68,19 @@ namespace KeeviFixes.Patches
 
             Plugin.Log.LogError(
                 "Could not find the look raycast to patch in GoPointer.DoRaycast - the game may have updated. " +
-                "Items behind boat walls may still be reachable, and items you place on furniture may jitter.");
+                "Items behind boat walls may still be reachable, items you place on furniture may jitter, " +
+                "and the look may miss items on a moving boat.");
             return codes;
         }
 
         /// <summary>
-        /// Casts the look ray of the pointer whose look ray is being cast, past the item it holds and stopping at boat
-        /// walls while those settings are on. Returns whether the ray hit anything.
+        /// Casts the look ray of the pointer whose look ray is being cast, past the item it holds, against colliders
+        /// where they are drawn on a moving boat and stopping at boat walls, while those settings are on. Returns
+        /// whether the ray hit anything.
         /// </summary>
         private static bool Raycast(Ray ray, out RaycastHit hit, float maxDistance, int layerMask)
         {
-            bool found = HeldItemLook.Raycast(ray, out hit, maxDistance, layerMask, castingHolder);
+            bool found = LookRay.Cast(ray, out hit, maxDistance, layerMask, castingHolder);
             if (!found || !BoatWalls.IsSupported || !FixGuard.IsOn(ModConfig.FixReachingThroughWalls))
                 return found;
 
@@ -139,7 +142,7 @@ namespace KeeviFixes.Patches
                 Vector3 point;
                 RaycastHit itemHit;
                 Collider collider = item.GetComponent<Collider>();
-                if (collider != null && collider.Raycast(___raycastRay, out itemHit, MaxLookDistance))
+                if (collider != null && MovingBoatLook.Raycast(collider, ___raycastRay, MaxLookDistance, out itemHit))
                     point = itemHit.point;
                 else if (___currentLookDistance > 0f)
                     point = ___raycastRay.origin + ___raycastRay.direction.normalized * ___currentLookDistance;

@@ -21,6 +21,8 @@ namespace KeeviFixes.Configuration
         private const string TradeSection = "Trade";
         private const string WallAttachmentSection = "Wall Attachment";
 
+        public static ConfigEntry<AimingFixMode> FixAimingOnMovingBoats { get; private set; }
+
         public static ConfigEntry<bool> FixDroppingAfterPickup { get; private set; }
 
         public static ConfigEntry<bool> FixDroppingWhileInteracting { get; private set; }
@@ -117,6 +119,15 @@ namespace KeeviFixes.Configuration
 
         private static void BindAllItems(ConfigFile config)
         {
+            FixAimingOnMovingBoats = config.Bind(
+                AllItemsSection,
+                "Fix aiming on moving boats",
+                AimingFixMode.RayCorrection,
+                new ConfigDescription(
+                    "Fixes the look ray missing the item you look at on a moving boat, or picking the item next to " +
+                    "it. If aiming still misses with \"Ray correction\", try \"Body correction\", which costs a " +
+                    "little more performance."));
+
             FixDroppingAfterPickup = config.Bind(
                 AllItemsSection,
                 "Fix dropping after pickup",
