@@ -45,11 +45,19 @@
 - The islands shown in the main menu stayed loaded while a save loaded, adding work and sounds no one could hear to the end of loading.
 - Pausing while operating the bilge pump knocked its handle off its axis.
 
-## Save repair notice
+## Save repair
 
-While a save loads, Keevi Fixes repairs corrupted data and removes from it what the game can't load: items and boats that no longer exist in the game, items that fail to load, and second copies of the same item. It also repairs broken price data. When it removes or repairs anything, a notice shows the counts, and the BepInEx log names each removed item.
+While a save loads, Keevi Fixes repairs corrupted data and removes from it what the game can't load: items, boats and some other saved things that no longer exist in the game, such as after removing a mod, items that fail to load, and second copies of the same item. It also repairs broken price data.
 
-> **Important:** seeing the notice once after removing a mod is expected, but if it shows up after every load, this may indicate that some mod is breaking or duplicating items in the save.
+When something is removed for good, the game pauses and a warning shows a short summary of what was removed. You can then:
+
+- **continue** playing;
+- **suppress saving and continue**: the game won't save until you restart it, so you can safely look around in the game;
+- **quit without saving**.
+
+Repairs alone, and everything when "Skip repair dialog" is on, are shown in a notification instead. You can find more details on what was removed in the BepInEx log.
+
+> **Important:** seeing the warning once after removing a mod is expected, but if it shows up after every load, this may indicate that some mod is breaking or duplicating items in the save.
 
 ## Rotation around the centre of big items
 
@@ -103,6 +111,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Saving and Loading | Fix failed loads | Loading keeps working when an item or boat in the save can't be loaded. |
 | Saving and Loading | Fix failed saves | Saving keeps working when an item can't be saved. |
 | Saving and Loading | Fix menu islands staying loaded | Lighter end of loading, without sounds no one can hear. |
+| Saving and Loading | Skip repair dialog ⁴ | Shows what loading removed in a notification instead of the warning. |
 | Small Items | Fix inventory items vanishing | Items in your inventory no longer vanish after sailing away. |
 | Small Items | Fix smoke on item spawn | Food, pipes, pots and kettles no longer puff smoke when they appear. |
 | Sound | Fix sound direction ² | Footsteps and other sounds no longer come from one side after loading. |
@@ -117,3 +126,5 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 ² Changes to "Fix carried items vanishing" and "Fix sound direction" take effect when the game starts.
 
 ³ "Fix moored boats coming loose" can't tie back boats that already came loose and were saved that way. Moor them again, and the fix keeps them tied from then on while it is on.
+
+⁴ "Skip repair dialog" is off by default, and works only while "Fix failed loads" is on.

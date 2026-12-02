@@ -32,13 +32,13 @@ namespace KeeviFixes.Runtime
                 SavePrefabData crate;
                 if (!savedById.TryGetValue(item.crateId, out crate))
                 {
+                    SaveRepair.ReportTakenOutOfCrate(item);
                     item.crateId = 0;
                     freed++;
                 }
                 else if (item.itemParentObject != crate.itemParentObject)
                 {
-                    item.itemParentObject = crate.itemParentObject;
-                    item.position = crate.position;
+                    JoinCrate(item, crate);
                     rejoined++;
                 }
             }
@@ -50,6 +50,19 @@ namespace KeeviFixes.Runtime
                     rejoined,
                     freed));
             }
+        }
+
+        /// <summary>
+        /// Gives <paramref name="item"/>, stored in <paramref name="crate"/>, the crate's save parent and position while
+        /// <see cref="ModConfig.FixItemsFallingOutOfCrates"/> is on.
+        /// </summary>
+        public static void JoinCrate(SavePrefabData item, SavePrefabData crate)
+        {
+            if (!FixGuard.IsOn(ModConfig.FixItemsFallingOutOfCrates))
+                return;
+
+            item.itemParentObject = crate.itemParentObject;
+            item.position = crate.position;
         }
 
         /// <summary>Gives every item stored in a loaded crate that crate's save parent.</summary>

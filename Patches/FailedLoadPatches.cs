@@ -65,17 +65,31 @@ namespace KeeviFixes.Patches
             }
         }
 
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(BoatLocalItems), SpawnCacheMethod)]
+        private static void AfterSpawnCache(BoatLocalItems __instance)
+        {
+            try
+            {
+                SaveRepair.FinishCache(__instance);
+            }
+            catch (Exception ex)
+            {
+                FixGuard.Stop(ModConfig.FixFailedLoads, ex);
+            }
+        }
+
         /// <summary>Swallows an exception from an item's load after handling the item, and rethrows any other.</summary>
         [HarmonyFinalizer]
         [HarmonyPatch(typeof(SaveablePrefab), nameof(SaveablePrefab.Load))]
-        private static Exception AfterLoad(SaveablePrefab __instance, Exception __exception)
+        private static Exception AfterLoad(SaveablePrefab __instance, SavePrefabData data, Exception __exception)
         {
             if (__exception == null || !FixGuard.IsOn(ModConfig.FixFailedLoads))
                 return __exception;
 
             try
             {
-                SaveRepair.OnLoadFailed(__instance, __exception);
+                SaveRepair.OnLoadFailed(__instance, data, __exception);
                 return null;
             }
             catch (Exception ex)

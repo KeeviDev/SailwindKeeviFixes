@@ -1,40 +1,121 @@
 using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
 
 namespace KeeviFixes.Runtime
 {
-    /// <summary>Counts what Keevi Fixes removed from or repaired in a save while it loaded.</summary>
+    /// <summary>Lists what Keevi Fixes removed from or repaired in a save while it loaded.</summary>
     internal sealed class SaveRepairReport
     {
-        public int Items { get; set; }
+        private const int PartIndexSpan = 9;
+        private const float PartDistance = 100f;
 
-        public int Boats { get; set; }
+        private readonly List<RemovedBoat> boats = new List<RemovedBoat>();
+        private readonly List<SavedItem> items = new List<SavedItem>();
+        private readonly List<RemovedObject> objects = new List<RemovedObject>();
+        private readonly List<SavedItem> takenOut = new List<SavedItem>();
+
+        /// <summary>Gets the removed boats, each with the items removed along with it.</summary>
+        public IList<RemovedBoat> Boats
+        {
+            get { return boats; }
+        }
+
+        /// <summary>Gets the removed items that were not aboard a removed boat.</summary>
+        public IList<SavedItem> Items
+        {
+            get { return items; }
+        }
+
+        /// <summary>Gets the removed saved objects that are not boats.</summary>
+        public IList<RemovedObject> Objects
+        {
+            get { return objects; }
+        }
+
+        /// <summary>Gets the items taken out of crates missing from the save, left where their crate was.</summary>
+        public IList<SavedItem> TakenOut
+        {
+            get { return takenOut; }
+        }
+
+        /// <summary>Gets the removed saved objects that are not part of a removed boat.</summary>
+        public IEnumerable<RemovedObject> LooseObjects
+        {
+            get { return objects.Where(removed => OwnerOf(removed) == null); }
+        }
 
         public int Duplicates { get; set; }
 
         public int Markets { get; set; }
 
+        /// <summary>Gets whether a boat, an item or a saved object was removed for good.</summary>
+        public bool HasLosses
+        {
+            get { return boats.Count > 0 || items.Count > 0 || objects.Count > 0; }
+        }
+
+        /// <summary>Gets whether the report has anything to tell the player.</summary>
+        public bool HasSummary
+        {
+            get { return HasLosses || Duplicates > 0 || Markets > 0; }
+        }
+
         public bool IsEmpty
         {
-            get { return Items == 0 && Boats == 0 && Duplicates == 0 && Markets == 0; }
+            get { return !HasSummary && takenOut.Count == 0; }
+        }
+
+        public void AddBoat(RemovedBoat boat)
+        {
+            boats.Add(boat);
+        }
+
+        public void AddObject(RemovedObject removed)
+        {
+            objects.Add(removed);
         }
 
         /// <summary>
-        /// Returns the notice shown to the player: the mod's name and one line per kind of removal or repair.
+        /// Adds <paramref name="item"/> to the removed boat it was aboard, or to the other removed items.
         /// </summary>
-        public string ToNotice()
+        public void AddItem(SavedItem item)
         {
-            var lines = new List<string> { Plugin.PLUGIN_NAME };
-            AddLine(lines, "Removed", Items, "item");
-            AddLine(lines, "Removed", Boats, "boat");
-            AddLine(lines, "Removed", Duplicates, "duplicated item");
-            AddLine(lines, "Repaired", Markets, "market");
-            return string.Join("\n", lines.ToArray());
+            RemovedBoat boat = item.ParentObject > 0
+                ? boats.FirstOrDefault(removed => removed.SaveIndex == item.ParentObject)
+                : null;
+            (boat != null ? boat.Items : items).Add(item);
         }
 
-        private static void AddLine(List<string> lines, string verb, int count, string noun)
+        /// <summary>
+        /// Returns the removed boat <paramref name="removed"/> is part of, such as one of its mooring lines, or null
+        /// for none. An object other than a boat with no boat remembered is taken for part of the removed boat whose
+        /// save index is at most nine below its own, or else of the nearest removed boat within 100 m.
+        /// </summary>
+        public RemovedBoat OwnerOf(RemovedObject removed)
         {
-            if (count > 0)
-                lines.Add(string.Format("{0} {1} {2}{3}", verb, count, noun, count == 1 ? string.Empty : "s"));
+            if (removed.Origin != null && removed.Origin.OwnerBoat > 0)
+                return boats.FirstOrDefault(boat => boat.SaveIndex == removed.Origin.OwnerBoat);
+
+            if (removed.Origin != null && removed.Origin.IsBoat)
+                return null;
+
+            RemovedBoat byIndex = boats
+                .Where(boat => removed.SaveIndex > boat.SaveIndex
+                    && removed.SaveIndex <= boat.SaveIndex + PartIndexSpan)
+                .OrderByDescending(boat => boat.SaveIndex)
+                .FirstOrDefault();
+            if (byIndex != null)
+                return byIndex;
+
+            return boats.Where(boat => Apart(boat.Position, removed.Position) <= PartDistance)
+                .OrderBy(boat => Apart(boat.Position, removed.Position))
+                .FirstOrDefault();
+        }
+
+        private static float Apart(Vector3 a, Vector3 b)
+        {
+            return new Vector2(a.x - b.x, a.z - b.z).magnitude;
         }
     }
 }

@@ -59,6 +59,10 @@
       <HintPath>..\lib\UnityEngine.AnimationModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>..\lib\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine.AudioModule">
       <HintPath>..\lib\UnityEngine.AudioModule.dll</HintPath>
       <Private>False</Private>
@@ -113,9 +117,12 @@
     <Compile Include="Patches\LookRayPatch.cs" />
     <Compile Include="Patches\MapDrawingRenderPatch.cs" />
     <Compile Include="Patches\MissedClickReleasePatch.cs" />
+    <Compile Include="Patches\ModOriginsPatches.cs" />
     <Compile Include="Patches\MooringLineSavePatch.cs" />
     <Compile Include="Patches\MooringPatches.cs" />
+    <Compile Include="Patches\NotificationFitPatch.cs" />
     <Compile Include="Patches\PickupLookTargetPatches.cs" />
+    <Compile Include="Patches\SaveRepairDialogPatches.cs" />
     <Compile Include="Patches\SpatializerVoiceLimitPatch.cs" />
     <Compile Include="Patches\TradeBookTradingPatch.cs" />
     <Compile Include="Patches\TradeBookYardPatches.cs" />
@@ -146,15 +153,26 @@
     <Compile Include="Runtime\InventoryItems.cs" />
     <Compile Include="Runtime\LookRay.cs" />
     <Compile Include="Runtime\MenuIslands.cs" />
+    <Compile Include="Runtime\ModOrigins.cs" />
     <Compile Include="Runtime\MooredBoat.cs" />
     <Compile Include="Runtime\MooringLineFields.cs" />
     <Compile Include="Runtime\MooringLineLength.cs" />
     <Compile Include="Runtime\MooringLineSave.cs" />
     <Compile Include="Runtime\MooringRetie.cs" />
     <Compile Include="Runtime\MovingBoatLook.cs" />
+    <Compile Include="Runtime\NotificationFit.cs" />
+    <Compile Include="Runtime\RemovedBoat.cs" />
+    <Compile Include="Runtime\RemovedObject.cs" />
+    <Compile Include="Runtime\SavedItem.cs" />
+    <Compile Include="Runtime\SavedObjectOrigin.cs" />
+    <Compile Include="Runtime\SavePlaces.cs" />
     <Compile Include="Runtime\SaveRepair.cs" />
+    <Compile Include="Runtime\SaveRepairButton.cs" />
+    <Compile Include="Runtime\SaveRepairDialog.cs" />
     <Compile Include="Runtime\SaveRepairNotice.cs" />
     <Compile Include="Runtime\SaveRepairReport.cs" />
+    <Compile Include="Runtime\SaveRepairText.cs" />
+    <Compile Include="Runtime\SaveSuppression.cs" />
     <Compile Include="Runtime\SpatializerVoices.cs" />
     <Compile Include="Runtime\WallAttachment.cs" />
     <Compile Include="Runtime\WarehouseYardGoods.cs" />

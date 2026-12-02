@@ -25,18 +25,36 @@ namespace KeeviFixes.Runtime
 
         private static List<SavePrefabData> heldItems = new List<SavePrefabData>();
 
+        private static List<SavePrefabData> heldContents = new List<SavePrefabData>();
+
+        private static bool loadReported;
+
+        private static BoatLocalItems spawningOwner;
+
+        private static SaveRepairReport cacheReport;
+
+        private static Dictionary<int, string> crateNames = new Dictionary<int, string>();
+
         /// <summary>
         /// Removes from <paramref name="save"/> the objects and items the game can't create and every second copy of
         /// an item, and takes goods off missions the save doesn't have. Holds back for <see cref="FinishLoad"/> the
-        /// items whose item is missing from the game but whose boat is not.
+        /// items whose item is missing from the game but whose boat is not, and the items stored in them.
         /// </summary>
         /// <returns>The removals, which later failed item loads of this save add to.</returns>
         public static SaveRepairReport RepairSave(SaveContainer save)
         {
             loadReport = new SaveRepairReport();
             heldItems = new List<SavePrefabData>();
+            heldContents = new List<SavePrefabData>();
+            crateNames = new Dictionary<int, string>();
+            loadReported = false;
+            spawningOwner = null;
+            cacheReport = null;
             if (!FixGuard.IsOn(ModConfig.FixFailedLoads))
                 return loadReport;
+
+            if (save.savedPrefabs != null)
+                crateNames = NameCrates(save.savedPrefabs);
 
             if (save.savedObjects != null)
                 RemoveMissingObjects(save.savedObjects);
@@ -53,8 +71,9 @@ namespace KeeviFixes.Runtime
 
         /// <summary>
         /// Waits until the player has been playing the loaded save for <see cref="LateItemSeconds"/>, then loads the
-        /// held-back items whose item has appeared in the game since, removes the rest and shows
-        /// <paramref name="report"/> to the player.
+        /// held-back items whose item has appeared in the game since, with the items stored in them, removes the rest,
+        /// taking out the items stored in those, and shows <paramref name="report"/> to the player as
+        /// <see cref="SaveRepairNotice"/> does.
         /// </summary>
         public static IEnumerator FinishLoad(SaveRepairReport report)
         {
@@ -72,17 +91,25 @@ namespace KeeviFixes.Runtime
                 FixGuard.Stop(ModConfig.FixFailedLoads, ex);
             }
 
-            SaveRepairNotice.Show(report);
+            loadReported = true;
+            yield return SaveRepairNotice.Show(report);
+
+            if (FixGuard.IsOn(ModConfig.FixFailedLoads))
+                ModOrigins.Update();
         }
 
         /// <summary>
         /// Removes from <paramref name="cachedItems"/> the items the game can't create and the items that are already
-        /// loaded.
+        /// loaded, counting them and the items of the cache that fail to load into a report of their own when the
+        /// save's report was already shown.
         /// </summary>
         public static void RepairCache(BoatLocalItems owner, List<SavePrefabData> cachedItems)
         {
             if (cachedItems == null || !FixGuard.IsOn(ModConfig.FixFailedLoads))
                 return;
+
+            spawningOwner = loadReported ? owner : null;
+            cacheReport = loadReported ? new SaveRepairReport() : null;
 
             var loaded = new HashSet<long>(SaveLoadManager.instance.GetCurrentPrefabs()
                 .Where(saveable => saveable != null && saveable.instanceId != 0)
@@ -90,24 +117,41 @@ namespace KeeviFixes.Runtime
             List<SavePrefabData> uncreatable = Extract(cachedItems, item => item == null || !HasPrefab(item));
             List<SavePrefabData> duplicates =
                 Extract(cachedItems, item => item.instanceId != 0 && loaded.Contains(Identity(item)));
-            if (uncreatable.Count == 0 && duplicates.Count == 0)
+            foreach (SavePrefabData item in uncreatable.Where(item => item != null))
+                AddRemoved(item);
+
+            if (duplicates.Count == 0)
                 return;
 
-            AddToReport(uncreatable.Count, 0, duplicates.Count);
+            AddDuplicates(duplicates.Count);
             Plugin.Log.LogWarning(string.Format(
-                "{0}: skipped {1} cached item(s) missing from the game ({2}) and {3} already loaded ({4}).",
+                "{0}: skipped {1} cached item(s) already loaded: {2}.",
                 owner.name,
-                uncreatable.Count,
-                DescribePrefabs(uncreatable),
                 duplicates.Count,
                 DescribePrefabs(duplicates)));
+        }
+
+        /// <summary>
+        /// Logs what was removed while <paramref name="owner"/> loaded its cached items after the save's report was
+        /// shown, and tells the player as <see cref="SaveRepairNotice.ShowLate"/> does.
+        /// </summary>
+        public static void FinishCache(BoatLocalItems owner)
+        {
+            if (owner == null || spawningOwner != owner)
+                return;
+
+            SaveRepairReport report = cacheReport;
+            spawningOwner = null;
+            cacheReport = null;
+            if (report != null && !report.IsEmpty)
+                owner.StartCoroutine(SaveRepairNotice.ShowLate(report, owner.GetComponent<SaveableObject>()));
         }
 
         /// <summary>
         /// Removes <paramref name="saveable"/> from the game unless it was registered to save before its load threw
         /// <paramref name="error"/>, and logs the error.
         /// </summary>
-        public static void OnLoadFailed(SaveablePrefab saveable, Exception error)
+        public static void OnLoadFailed(SaveablePrefab saveable, SavePrefabData data, Exception error)
         {
             if (SaveLoadManager.instance.GetCurrentPrefabs().Contains(saveable))
             {
@@ -118,8 +162,10 @@ namespace KeeviFixes.Runtime
                 return;
             }
 
+            if (data != null)
+                AddRemoved(data, true);
+
             UnityEngine.Object.Destroy(saveable.gameObject);
-            AddToReport(1, 0, 0);
             Plugin.Log.LogError(string.Format("Could not load {0}; removed it: {1}", saveable.name, error));
         }
 
@@ -129,39 +175,59 @@ namespace KeeviFixes.Runtime
             if (missing.Count == 0)
                 return;
 
-            List<SaveObjectData> missingBoats =
-                missing.Where(saved => saved != null && saved.customization != null).ToList();
-            AddToReport(0, missingBoats.Count, 0);
-            Plugin.Log.LogWarning(string.Format(
-                "Removed {0} saved object(s) missing from the game, {1} of them boats: scene index {2}.",
-                missing.Count,
-                missingBoats.Count,
-                string.Join(", ", missing.Where(saved => saved != null)
-                    .Select(saved => saved.sceneIndex.ToString())
-                    .ToArray())));
+            if (loadReport == null)
+                return;
+
+            foreach (SaveObjectData saved in missing.Where(saved => saved != null))
+            {
+                SavedObjectOrigin origin = ModOrigins.Object(saved.sceneIndex);
+                if (saved.customization != null)
+                    loadReport.AddBoat(new RemovedBoat(saved.sceneIndex, saved.position, saved.extraSetting, origin));
+                else
+                    loadReport.AddObject(new RemovedObject(saved.sceneIndex, saved.position, origin));
+            }
         }
 
         private static void HoldOrRemoveUncreatableItems(List<SavePrefabData> savedItems)
         {
             List<SavePrefabData> uncreatable = Extract(savedItems, item => item == null || !CanCreate(item));
             heldItems = Extract(uncreatable, item => item != null && HasPlace(item));
-            if (uncreatable.Count == 0)
-                return;
+            foreach (SavePrefabData item in uncreatable.Where(item => item != null))
+                AddRemoved(item);
 
-            AddToReport(uncreatable.Count, 0, 0);
-            Plugin.Log.LogWarning(string.Format(
-                "Removed {0} saved item(s) whose boat is missing from the game: {1}.",
-                uncreatable.Count,
-                DescribePrefabs(uncreatable)));
+            HashSet<int> heldIds = InstanceIds(heldItems);
+            heldContents = heldIds.Count > 0
+                ? Extract(savedItems, item => item != null && item.crateId > 0 && heldIds.Contains(item.crateId))
+                : new List<SavePrefabData>();
         }
 
         private static void LoadOrRemoveHeldItems()
         {
             List<SavePrefabData> held = heldItems;
+            List<SavePrefabData> contents = heldContents;
             heldItems = new List<SavePrefabData>();
+            heldContents = new List<SavePrefabData>();
             List<SavePrefabData> missing = Extract(held, item => !CanCreate(item));
-            foreach (SavePrefabData item in held)
+            HashSet<int> removedCrates = InstanceIds(missing);
+            var loadedCrates = new Dictionary<int, SavePrefabData>();
+            foreach (SavePrefabData item in held.Where(item => item.instanceId != 0))
+                loadedCrates[item.instanceId] = item;
+
+            foreach (SavePrefabData item in held.Concat(contents))
+            {
+                SavePrefabData crate;
+                if (item.crateId > 0 && removedCrates.Contains(item.crateId))
+                {
+                    ReportTakenOutOfCrate(item);
+                    item.crateId = 0;
+                }
+                else if (item.crateId > 0 && loadedCrates.TryGetValue(item.crateId, out crate))
+                {
+                    CrateContents.JoinCrate(item, crate);
+                }
+
                 LoadLate(item);
+            }
 
             if (held.Count > 0)
             {
@@ -171,14 +237,13 @@ namespace KeeviFixes.Runtime
                     DescribePrefabs(held)));
             }
 
-            if (missing.Count == 0)
-                return;
+            foreach (SavePrefabData item in missing)
+                AddRemoved(item);
+        }
 
-            AddToReport(missing.Count, 0, 0);
-            Plugin.Log.LogWarning(string.Format(
-                "Removed {0} saved item(s) whose item is missing from the game: {1}.",
-                missing.Count,
-                DescribePrefabs(missing)));
+        private static HashSet<int> InstanceIds(IEnumerable<SavePrefabData> items)
+        {
+            return new HashSet<int>(items.Where(item => item.instanceId != 0).Select(item => item.instanceId));
         }
 
         private static void LoadLate(SavePrefabData item)
@@ -207,7 +272,7 @@ namespace KeeviFixes.Runtime
             if (duplicates.Count == 0)
                 return;
 
-            AddToReport(0, 0, duplicates.Count);
+            AddDuplicates(duplicates.Count);
             Plugin.Log.LogWarning(string.Format(
                 "Removed {0} duplicated saved item(s): {1}.",
                 duplicates.Count,
@@ -284,14 +349,111 @@ namespace KeeviFixes.Runtime
                 loadReport.Markets += count;
         }
 
-        private static void AddToReport(int items, int boats, int duplicates)
+        /// <summary>
+        /// Adds <paramref name="item"/>, stored in a crate missing from the save being loaded, to the items of its
+        /// report taken out of crates.
+        /// </summary>
+        public static void ReportTakenOutOfCrate(SavePrefabData item)
         {
             if (loadReport == null)
                 return;
 
-            loadReport.Items += items;
-            loadReport.Boats += boats;
-            loadReport.Duplicates += duplicates;
+            string crate;
+            if (!crateNames.TryGetValue(item.crateId, out crate))
+                crate = "crate missing from the save";
+
+            loadReport.TakenOut.Add(Describe(item, crate, false));
+        }
+
+        private static void AddRemoved(SavePrefabData item, bool loadFailed = false)
+        {
+            string crate;
+            if (item.crateId <= 0 || !crateNames.TryGetValue(item.crateId, out crate))
+                crate = null;
+
+            AddRemoved(Describe(item, crate, loadFailed));
+        }
+
+        private static SavedItem Describe(SavePrefabData item, string crate, bool loadFailed)
+        {
+            string name = SavePlaces.ItemName(item.prefabIndex);
+            return new SavedItem(
+                item.prefabIndex,
+                name,
+                ModOrigins.ItemMod(item.prefabIndex),
+                PlaceOf(item),
+                item.itemParentObject,
+                item.position,
+                crate,
+                loadFailed);
+        }
+
+        private static SavedItemPlace PlaceOf(SavePrefabData item)
+        {
+            if (item.inventorySlot > -1)
+                return SavedItemPlace.Inventory;
+
+            return item.itemParentObject > 0 ? SavedItemPlace.Object : SavedItemPlace.World;
+        }
+
+        private static void AddRemoved(SavedItem item)
+        {
+            SaveRepairReport report = Unshown();
+            if (report != null)
+                report.AddItem(item);
+        }
+
+        private static void AddDuplicates(int count)
+        {
+            SaveRepairReport report = Unshown();
+            if (report != null)
+                report.Duplicates += count;
+        }
+
+        /// <summary>
+        /// Returns the report of the cache being loaded, or of the save while it is not shown yet, or null for none.
+        /// </summary>
+        private static SaveRepairReport Unshown()
+        {
+            if (spawningOwner != null)
+                return cacheReport;
+
+            return loadReported ? null : loadReport;
+        }
+
+        /// <summary>
+        /// Returns the names of the crates the items of <paramref name="savedItems"/> are stored in, by the crate's
+        /// instance id, naming a crate the game no longer has by its prefab index and mod.
+        /// </summary>
+        private static Dictionary<int, string> NameCrates(List<SavePrefabData> savedItems)
+        {
+            var prefabsById = new Dictionary<int, int>();
+            foreach (SavePrefabData item in savedItems)
+            {
+                if (item != null && item.instanceId != 0 && !prefabsById.ContainsKey(item.instanceId))
+                    prefabsById[item.instanceId] = item.prefabIndex;
+            }
+
+            var names = new Dictionary<int, string>();
+            foreach (SavePrefabData item in savedItems)
+            {
+                int crate;
+                if (item == null || item.crateId <= 0 || names.ContainsKey(item.crateId)
+                    || !prefabsById.TryGetValue(item.crateId, out crate))
+                    continue;
+
+                names[item.crateId] = SavePlaces.ItemName(crate) ?? RemovedCrateName(crate);
+            }
+
+            return names;
+        }
+
+        private static string RemovedCrateName(int prefabIndex)
+        {
+            string mod = ModOrigins.ItemMod(prefabIndex);
+            return mod != null
+                ? string.Format("removed item #{0} from {1}", prefabIndex, mod)
+                : string.Format("removed item #{0}", prefabIndex);
         }
 
         private static long Identity(SavePrefabData item)
@@ -316,12 +478,8 @@ namespace KeeviFixes.Runtime
 
         private static string DescribePrefab(int prefabIndex)
         {
-            ShipItem item = HasPrefab(prefabIndex)
-                ? PrefabsDirectory.instance.directory[prefabIndex].GetComponent<ShipItem>()
-                : null;
-            return item != null && !string.IsNullOrEmpty(item.name)
-                ? string.Format("{0} (prefab {1})", item.name, prefabIndex)
-                : "prefab " + prefabIndex;
+            string name = SavePlaces.ItemName(prefabIndex);
+            return name != null ? string.Format("{0} (prefab {1})", name, prefabIndex) : "prefab " + prefabIndex;
         }
     }
 }

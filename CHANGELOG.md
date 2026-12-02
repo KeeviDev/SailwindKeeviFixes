@@ -1,7 +1,13 @@
 # Changelog
 
+### Added
+
+- Save repair warning: when loading removes saved objects that can't be loaded, the game pauses and shows what was removed, so you can keep playing, keep playing with saving suppressed to investigate what happened in game, or quit without saving
+  - "Skip repair dialog" option to show only a notification instead of the warning
+
 ### Changed
 
+- More informative save repair notice, and much more detail about removed objects in the BepInEx log
 - "Fix warehouse yard" now also takes goods you load into the cart off the warehouse yard's list, so the trade book and mods that list the yard's goods no longer show them after you take them out elsewhere
 - "Fix rotation center" now uses a new way to decide which items it affects
 - "Fix failed saves and loads" is split into "Fix failed saves" and "Fix failed loads"; "Fix failed loads" keeps the value you set for the old setting

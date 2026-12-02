@@ -81,6 +81,8 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixMenuIslandsStayingLoaded { get; private set; }
 
+        public static ConfigEntry<bool> SkipRepairDialog { get; private set; }
+
         public static ConfigEntry<bool> FixInventoryItemsVanishing { get; private set; }
 
         public static ConfigEntry<bool> FixSmokeOnItemSpawn { get; private set; }
@@ -374,6 +376,14 @@ namespace KeeviFixes.Configuration
                 new ConfigDescription(
                     "Fixes the islands shown in the main menu staying loaded while a save loads: unloading them " +
                     "early lightens the end of loading and removes sounds you can't hear."));
+
+            SkipRepairDialog = config.Bind(
+                SavingAndLoadingSection,
+                "Skip repair dialog",
+                false,
+                new ConfigDescription(
+                    "Turns off the warning dialog about broken data removed from the save, and shows only a " +
+                    "notification of what was removed. Needs \"Fix failed loads\" turned on."));
         }
 
         private static void BindSmallItems(ConfigFile config)
