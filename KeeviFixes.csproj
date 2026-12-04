@@ -93,6 +93,7 @@
     <Compile Include="Patches\ButtonClickReleasePatch.cs" />
     <Compile Include="Patches\CarriedItemPushPatch.cs" />
     <Compile Include="Patches\CenteredBigItemRotationPatch.cs" />
+    <Compile Include="Patches\ChopPiecesPatches.cs" />
     <Compile Include="Patches\CrateContentsPatches.cs" />
     <Compile Include="Patches\CrateLeavingOwnerPatches.cs" />
     <Compile Include="Patches\CrateStoveItemsPatches.cs" />

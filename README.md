@@ -18,8 +18,8 @@
 - Items that attach to walls were hung on a wall instead of thrown when pressing the throw button.
 - Items could be picked up and used through boat walls, decks and ceilings.
 - Big items rotated around a point at their base or edge instead of their centre.
-- Cutting an item that had been lying on the boat for a while shook the boat with a thud.
-- Cut pieces appeared at one end or at the bottom of the item, so they could fall through the deck or push each other apart.
+- Cutting or chopping an item that had been lying on the boat for a while shook the boat with a thud.
+- Cut pieces and chopped firewood appeared at one end or at the bottom of the item, so they could fall through the deck or push each other apart.
 - When a fish bit, a fishing rod on a hook or lying on the deck swung out of its place, its handle left the hook, and picking it up still meant aiming at where it had been.
 - Saving stopped when an item could not be saved.
 - Loading got stuck or duplicated items when an item or boat in the save could not be loaded.
@@ -94,6 +94,8 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Boats | Fix mooring line length | Mooring lines keep the length you gave them. |
 | Crates | Fix items falling out of crates | Items stay in their crate after loading or coming back. |
 | Crates | Fix stoves taking crate items | Stoves no longer take food and firewood from an open crate. |
+| Cutting and Chopping | Fix boat shaking | Cutting or chopping no longer shakes the boat. |
+| Cutting and Chopping | Fix piece placement | Cut pieces no longer fly apart or fall through the deck, and chopped firewood lies in a neat pile. |
 | Fishing | Fix fishing rods turning | Rods on hooks or the deck stay in place when a fish bites. |
 | Furniture | Fix charting kit placement | The charting kit goes on tables and other furniture. |
 | Furniture | Fix placement jitter | Items no longer jitter when you place them on furniture. |
@@ -105,8 +107,6 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Interface | Fix held item turning in menus | Scrolling in a menu or the map view no longer turns or moves the item you hold. |
 | Interface | Fix leftover controls hint | A ladder, door or button no longer shows the controls hint of the item you hold, or of the last thing you looked at. |
 | Interface | Fix stuck clicks | The map and other items no longer stay selected after charting or menus. |
-| Knives | Fix boat shaking when cutting | Cutting no longer shakes the boat. |
-| Knives | Fix cut piece placement | Cut pieces no longer fly apart or fall through the deck. |
 | Maps | Fix map drawings disappearing | Drawings no longer disappear from maps. |
 | Saving and Loading | Fix failed loads | Loading keeps working when an item or boat in the save can't be loaded. |
 | Saving and Loading | Fix failed saves | Saving keeps working when an item can't be saved. |

@@ -9,6 +9,10 @@ namespace KeeviFixes.Patches
     [HarmonyPatch]
     internal static class CutPiecesPatches
     {
+        private const string Part = "the knife";
+
+        private static readonly CutPieces Pieces = new CutPieces();
+
         /// <summary>Skips these patches, with a warning, when the game lacks the members they rely on.</summary>
         private static bool Prepare()
         {
@@ -31,12 +35,22 @@ namespace KeeviFixes.Patches
         {
             try
             {
-                CutPieces.BeforeCut(__instance);
+                bool handled = __instance.held != null && FixGuard.IsOn(ModConfig.FixPiecePlacement, Part);
+                Pieces.BeforeCut(__instance, handled ? __instance.held.GetPointedAtItem() : null);
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixCutPiecePlacement, ex);
+                FixGuard.Stop(ModConfig.FixPiecePlacement, Part, ex);
             }
+        }
+
+        /// <summary>Leaves the pieces to the mod that cut the item in place of the game.</summary>
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(ShipItemKnife), nameof(ShipItemKnife.OnAltActivate))]
+        private static void AfterGameCut(bool __runOriginal)
+        {
+            if (!__runOriginal)
+                Pieces.LeavePieces();
         }
 
         /// <summary>
@@ -48,11 +62,14 @@ namespace KeeviFixes.Patches
         {
             try
             {
-                CutPieces.AfterCut();
+                if (FixGuard.IsOn(ModConfig.FixPiecePlacement, Part))
+                    Pieces.AfterCut();
+                else
+                    Pieces.LeavePieces();
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixCutPiecePlacement, ex);
+                FixGuard.Stop(ModConfig.FixPiecePlacement, Part, ex);
             }
 
             return __exception;
@@ -64,11 +81,11 @@ namespace KeeviFixes.Patches
         {
             try
             {
-                CutPieces.OnRegistered(__instance);
+                Pieces.OnRegistered(__instance);
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixCutPiecePlacement, ex);
+                FixGuard.Stop(ModConfig.FixPiecePlacement, Part, ex);
             }
         }
     }

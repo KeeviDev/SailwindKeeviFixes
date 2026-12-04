@@ -9,11 +9,12 @@ namespace KeeviFixes.Configuration
         private const string BigItemsSection = "Big Items";
         private const string BoatsSection = "Boats";
         private const string CratesSection = "Crates";
+        private const string CuttingSection = "Cutting and Chopping";
         private const string FishingSection = "Fishing";
         private const string FurnitureSection = "Furniture";
         private const string HooksSection = "Hooks";
         private const string InterfaceSection = "Interface";
-        private const string KnivesSection = "Knives";
+        private const string LegacyKnivesSection = "Knives";
         private const string MapsSection = "Maps";
         private const string SavingAndLoadingSection = "Saving and Loading";
         private const string SmallItemsSection = "Small Items";
@@ -69,9 +70,9 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixStuckClicks { get; private set; }
 
-        public static ConfigEntry<bool> FixBoatShakingWhenCutting { get; private set; }
+        public static ConfigEntry<bool> FixBoatShaking { get; private set; }
 
-        public static ConfigEntry<bool> FixCutPiecePlacement { get; private set; }
+        public static ConfigEntry<bool> FixPiecePlacement { get; private set; }
 
         public static ConfigEntry<bool> FixMapDrawingsDisappearing { get; private set; }
 
@@ -105,11 +106,11 @@ namespace KeeviFixes.Configuration
             BindBigItems(config);
             BindBoats(config);
             BindCrates(config);
+            BindCuttingAndChopping(config);
             BindFishing(config);
             BindFurniture(config);
             BindHooks(config);
             BindInterface(config);
-            BindKnives(config);
             BindMaps(config);
             BindSavingAndLoading(config);
             BindSmallItems(config);
@@ -230,6 +231,32 @@ namespace KeeviFixes.Configuration
                     "Fixes food and firewood in an open crate being pulled into a nearby stove or smoker."));
         }
 
+        private static void BindCuttingAndChopping(ConfigFile config)
+        {
+            FixBoatShaking = config.Bind(
+                CuttingSection,
+                "Fix boat shaking",
+                true,
+                new ConfigDescription(
+                    "Fixes the boat shaking with a thud when you cut or chop something lying on it, such as a fish " +
+                    "or a barrel."));
+            LegacyConfig.CarryOver(
+                config,
+                new ConfigDefinition(LegacyKnivesSection, "Fix boat shaking when cutting"),
+                FixBoatShaking);
+
+            FixPiecePlacement = config.Bind(
+                CuttingSection,
+                "Fix piece placement",
+                true,
+                new ConfigDescription(
+                    "Fixes the pieces of a cut or chopped item flying apart or falling through the deck."));
+            LegacyConfig.CarryOver(
+                config,
+                new ConfigDefinition(LegacyKnivesSection, "Fix cut piece placement"),
+                FixPiecePlacement);
+        }
+
         private static void BindFishing(ConfigFile config)
         {
             FixFishingRodsTurning = config.Bind(
@@ -322,23 +349,6 @@ namespace KeeviFixes.Configuration
                 new ConfigDescription(
                     "Fixes the map staying selected after charting, and other items and buttons staying selected " +
                     "after menus, such as a winch after a pause."));
-        }
-
-        private static void BindKnives(ConfigFile config)
-        {
-            FixBoatShakingWhenCutting = config.Bind(
-                KnivesSection,
-                "Fix boat shaking when cutting",
-                true,
-                new ConfigDescription(
-                    "Fixes the boat shaking with a thud when you cut something lying on it, such as a fish or a " +
-                    "barrel."));
-
-            FixCutPiecePlacement = config.Bind(
-                KnivesSection,
-                "Fix cut piece placement",
-                true,
-                new ConfigDescription("Fixes the pieces of a cut item flying apart or falling through the deck."));
         }
 
         private static void BindMaps(ConfigFile config)

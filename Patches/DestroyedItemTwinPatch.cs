@@ -21,7 +21,7 @@ namespace KeeviFixes.Patches
             {
                 Plugin.Log.LogWarning(
                     "Could not find the item removal - the game may have updated. " +
-                    "Cutting items on a boat may still shake it.");
+                    "Cutting or chopping items on a boat may still shake it.");
             }
 
             return supported;
@@ -49,7 +49,7 @@ namespace KeeviFixes.Patches
         {
             try
             {
-                if (!FixGuard.IsOn(ModConfig.FixBoatShakingWhenCutting))
+                if (!FixGuard.IsOn(ModConfig.FixBoatShaking))
                     return;
 
                 ItemRigidbody twin = item.itemRigidbodyC;
@@ -58,7 +58,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixBoatShakingWhenCutting, ex);
+                FixGuard.Stop(ModConfig.FixBoatShaking, ex);
             }
         }
     }
