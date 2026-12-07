@@ -8,8 +8,9 @@ using UnityEngine;
 namespace KeeviFixes.Runtime
 {
     /// <summary>
-    /// Keeps which warehouse yard each sold good is in, and takes a good out of its yard when it goes into the cart,
-    /// as leaving the yard's trigger would, while <see cref="ModConfig.FixWarehouseYard"/> is on.
+    /// Keeps which warehouse yard each sold good is in, tells whether a good is inside a yard, and, while
+    /// <see cref="ModConfig.FixWarehouseYard"/> is on, takes a good out of its yard when it goes into the cart, as
+    /// leaving the yard's trigger would.
     /// </summary>
     internal static class WarehouseYardGoods
     {
@@ -86,6 +87,41 @@ namespace KeeviFixes.Runtime
             YardOf.Remove(good);
             if (yard != null && FixGuard.IsOn(ModConfig.FixWarehouseYard))
                 Leave(yard, good, collider);
+        }
+
+        /// <summary>
+        /// Returns whether the collider of <paramref name="good"/> overlaps the trigger of <paramref name="yard"/>;
+        /// false when either has none.
+        /// </summary>
+        public static bool IsInYard(IslandMarketWarehouseArea yard, Good good)
+        {
+            Collider area = TriggerOf(yard);
+            Collider body = good.GetComponent<Collider>();
+            if (area == null || body == null)
+                return false;
+
+            Transform areaTransform = area.transform;
+            Transform bodyTransform = body.transform;
+            return Physics.ComputePenetration(
+                area,
+                areaTransform.position,
+                areaTransform.rotation,
+                body,
+                bodyTransform.position,
+                bodyTransform.rotation,
+                out _,
+                out _);
+        }
+
+        private static Collider TriggerOf(IslandMarketWarehouseArea yard)
+        {
+            foreach (Collider collider in yard.GetComponents<Collider>())
+            {
+                if (collider.isTrigger)
+                    return collider;
+            }
+
+            return null;
         }
 
         private static Good GoodOf(Collider collider)
