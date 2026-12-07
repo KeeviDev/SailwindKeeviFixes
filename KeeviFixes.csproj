@@ -125,6 +125,7 @@
     <Compile Include="Patches\PickupLookTargetPatches.cs" />
     <Compile Include="Patches\SaveRepairDialogPatches.cs" />
     <Compile Include="Patches\SpatializerVoiceLimitPatch.cs" />
+    <Compile Include="Patches\ThrowTargetPatches.cs" />
     <Compile Include="Patches\TradeBookTradingPatch.cs" />
     <Compile Include="Patches\TradeBookYardPatches.cs" />
     <Compile Include="Patches\UnheldBarrelPatch.cs" />

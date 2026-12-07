@@ -30,6 +30,8 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixReachingThroughWalls { get; private set; }
 
+        public static ConfigEntry<bool> FixThrowing { get; private set; }
+
         public static ConfigEntry<bool> FixBarrelsAfterDrinking { get; private set; }
 
         public static ConfigEntry<bool> FixBarrelsFromTheCart { get; private set; }
@@ -98,8 +100,6 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixPreviewMismatch { get; private set; }
 
-        public static ConfigEntry<bool> FixThrowing { get; private set; }
-
         public static void Bind(ConfigFile config)
         {
             BindAllItems(config);
@@ -151,6 +151,14 @@ namespace KeeviFixes.Configuration
                 "Fix reaching through walls",
                 true,
                 new ConfigDescription("Fixes picking up and using items through walls, floors and ceilings on boats."));
+
+            FixThrowing = config.Bind(
+                AllItemsSection,
+                "Fix throwing",
+                true,
+                new ConfigDescription(
+                    "Fixes the throw button not throwing the item you hold while you look at something you can use."));
+            LegacyConfig.CarryOver(config, new ConfigDefinition(WallAttachmentSection, "Fix throwing"), FixThrowing);
         }
 
         private static void BindBigItems(ConfigFile config)
@@ -462,14 +470,6 @@ namespace KeeviFixes.Configuration
                 new ConfigDescription(
                     "Fixes the preview of items that attach to walls jittering and showing a different spot than the " +
                     "one they attach to on a moving boat."));
-
-            FixThrowing = config.Bind(
-                WallAttachmentSection,
-                "Fix throwing",
-                true,
-                new ConfigDescription(
-                    "Fixes items that attach to walls being hung on a wall instead of thrown when you press the " +
-                    "throw button."));
         }
 
         /// <summary>

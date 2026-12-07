@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using KeeviFixes.Configuration;
 using KeeviFixes.Runtime;
@@ -11,6 +12,8 @@ namespace KeeviFixes.Patches
     [HarmonyPatch]
     internal static class WallThrowPatch
     {
+        private const string Part = "items that attach to walls";
+
         /// <summary>Skips this patch, with a warning, when the game lacks the members it relies on.</summary>
         private static bool Prepare()
         {
@@ -32,12 +35,19 @@ namespace KeeviFixes.Patches
         [HarmonyPriority(Priority.First)]
         private static void BeforeDrop(ShipItem __instance)
         {
-            if (__instance.wallAttachment
-                && __instance.held != null
-                && WallAttachment.IsInRangeOfWall(__instance)
-                && GameInput.GetKeyUp(InputName.Throw)
-                && FixGuard.IsOn(ModConfig.FixThrowing))
-                WallAttachment.ClearWallSpot(__instance);
+            try
+            {
+                if (__instance.wallAttachment
+                    && __instance.held != null
+                    && WallAttachment.IsInRangeOfWall(__instance)
+                    && GameInput.GetKeyUp(InputName.Throw)
+                    && FixGuard.IsOn(ModConfig.FixThrowing, Part))
+                    WallAttachment.ClearWallSpot(__instance);
+            }
+            catch (Exception ex)
+            {
+                FixGuard.Stop(ModConfig.FixThrowing, Part, ex);
+            }
         }
     }
 }

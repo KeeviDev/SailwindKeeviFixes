@@ -15,7 +15,7 @@
 - On a moving boat, the preview of items that attach to walls jittered, and the items landed away from where it showed.
 - On a moving boat, it could be hard to aim the look ray at the right item: it could miss the item or pick the wrong one.
 - Items that attach to walls could not be put on a free spot of a wall when the item in hand touched something.
-- Items that attach to walls were hung on a wall instead of thrown when pressing the throw button.
+- The throw button did nothing while the player looked at something they could use.
 - Items could be picked up and used through boat walls, decks and ceilings.
 - Big items rotated around a point at their base or edge instead of their centre.
 - Cutting or chopping an item that had been lying on the boat for a while shook the boat with a thud.
@@ -85,6 +85,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | All Items | Fix dropping after pickup | Items picked up in front of others can be dropped right away. |
 | All Items | Fix dropping while interacting | Climbing a ladder or pressing a button no longer drops what you hold. |
 | All Items | Fix reaching through walls | No picking up or using items through boat walls, decks and ceilings. |
+| All Items | Fix throwing | The throw button always throws what you hold. |
 | Big Items | Fix barrels after drinking | Barrels behave like big items again after drinking. |
 | Big Items | Fix barrels from the cart | Barrels from the cart behave like big items. |
 | Big Items | Fix carried items vanishing ² | Big items no longer vanish while you carry them. |
@@ -119,7 +120,6 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Trade | Fix warehouse yard | The trade book counts only goods that really exist in the warehouse yard. |
 | Wall Attachment | Fix blocked attachment | Items that attach to walls go on a free spot of a wall even when the item in your hand touches something. |
 | Wall Attachment | Fix preview mismatch | On a moving boat, the preview of items that attach to walls stays steady, and they land where it shows. |
-| Wall Attachment | Fix throwing | Items that attach to walls are thrown, not hung on a wall, when you press the throw button. |
 
 ¹ "Fix reaching behind furniture" requires "Fix items falling out of crates" to be enabled.
 

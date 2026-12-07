@@ -9,6 +9,7 @@
 
 - More informative save repair notice, and much more detail about removed objects in the BepInEx log
 - The knife settings are now "Fix boat shaking" and "Fix piece placement" in the new "Cutting and Chopping" section, and also work for the hatchet; the values you set are kept
+- "Fix throwing" now covers more cases and is in the "All Items" section; the value you set is kept
 - "Fix warehouse yard" now also takes goods you load into the cart off the warehouse yard's list, so the trade book and mods that list the yard's goods no longer show them after you take them out elsewhere
 - "Fix rotation center" now uses a new way to decide which items it affects
 - "Fix failed saves and loads" is split into "Fix failed saves" and "Fix failed loads"; "Fix failed loads" keeps the value you set for the old setting
@@ -21,6 +22,7 @@
 
 - On a moving boat, the items you look at are no longer missed for a moment or swapped for the item next to them ("Fix aiming on moving boats" in "All Items")
   - If aiming still misses with the default "Ray correction" mode, try "Body correction", which costs a little more performance
+- The throw button no longer does nothing while you look at something you can use, such as a table, a winch or a hook ("Fix throwing" in "All Items")
 - Pots and kettles hung above a stove no longer end up on it while you sleep, or show on their hook while they can only be picked up on the stove ("Fix stoves taking hung items" in "Hooks")
 - Items no longer jitter when you place them on furniture ("Fix placement jitter" in "Furniture")
 - The item you hold no longer turns or moves when you scroll in a menu or the map view, such as the charting kit while you zoom the map ("Fix held item turning in menus" in "Interface")
