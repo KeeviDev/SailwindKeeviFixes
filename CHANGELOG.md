@@ -17,6 +17,7 @@
 ### Removed
 
 - "Fix reaching into crates": since v0.41 the game itself keeps items in a closed crate out of reach
+- "Fix sound direction": since v1.0 fixed in the game
 
 ### Fixed
 

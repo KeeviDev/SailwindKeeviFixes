@@ -90,8 +90,6 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixSmokeOnItemSpawn { get; private set; }
 
-        public static ConfigEntry<bool> FixSoundDirection { get; private set; }
-
         public static ConfigEntry<bool> FixTradeBookTrading { get; private set; }
 
         public static ConfigEntry<bool> FixWarehouseYard { get; private set; }
@@ -114,7 +112,7 @@ namespace KeeviFixes.Configuration
             BindMaps(config);
             BindSavingAndLoading(config);
             BindSmallItems(config);
-            BindSound(config);
+            RemoveSound(config);
             BindTrade(config);
             BindWallAttachment(config);
             KeepFurnitureReachDependentOnCrateFix();
@@ -423,15 +421,9 @@ namespace KeeviFixes.Configuration
                     "in shops or after loading a save."));
         }
 
-        private static void BindSound(ConfigFile config)
+        private static void RemoveSound(ConfigFile config)
         {
-            FixSoundDirection = config.Bind(
-                SoundSection,
-                "Fix sound direction",
-                true,
-                new ConfigDescription(
-                    "Fixes footsteps and other sounds near you coming from one side after loading a save. Requires " +
-                    "a game restart."));
+            LegacyConfig.Remove(config, new ConfigDefinition(SoundSection, "Fix sound direction"));
         }
 
         private static void BindTrade(ConfigFile config)

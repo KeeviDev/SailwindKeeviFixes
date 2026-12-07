@@ -124,7 +124,6 @@
     <Compile Include="Patches\NotificationFitPatch.cs" />
     <Compile Include="Patches\PickupLookTargetPatches.cs" />
     <Compile Include="Patches\SaveRepairDialogPatches.cs" />
-    <Compile Include="Patches\SpatializerVoiceLimitPatch.cs" />
     <Compile Include="Patches\ThrowTargetPatches.cs" />
     <Compile Include="Patches\TradeBookTradingPatch.cs" />
     <Compile Include="Patches\TradeBookYardPatches.cs" />
@@ -176,7 +175,6 @@
     <Compile Include="Runtime\SaveRepairReport.cs" />
     <Compile Include="Runtime\SaveRepairText.cs" />
     <Compile Include="Runtime\SaveSuppression.cs" />
-    <Compile Include="Runtime\SpatializerVoices.cs" />
     <Compile Include="Runtime\WallAttachment.cs" />
     <Compile Include="Runtime\WarehouseYardGoods.cs" />
   </ItemGroup>

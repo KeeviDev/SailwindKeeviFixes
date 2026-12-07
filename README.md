@@ -9,7 +9,6 @@
 - Lines drawn on some maps disappeared after loading.
 - Moored boats came loose and drifted away after loading a save away from them, or after coming back to them.
 - Mooring lines were tightened or loosened to wherever the boat happened to be after loading, pausing or coming back to the boat.
-- After loading a save, footsteps and other sounds near the player could come from one side.
 - An item picked up directly in front of another item could not be dropped or thrown until the player looked away.
 - Climbing a boat ladder, or releasing any other button after it stopped being targeted, dropped the held item.
 - On a moving boat, the preview of items that attach to walls jittered, and the items landed away from where it showed.
@@ -115,7 +114,6 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Saving and Loading | Skip repair dialog ⁴ | Shows what loading removed in a notification instead of the warning. |
 | Small Items | Fix inventory items vanishing | Items in your inventory no longer vanish after sailing away. |
 | Small Items | Fix smoke on item spawn | Food, pipes, pots and kettles no longer puff smoke when they appear. |
-| Sound | Fix sound direction ² | Footsteps and other sounds no longer come from one side after loading. |
 | Trade | Fix trade book trading | Buying or selling in the trade book no longer does nothing but change the price. |
 | Trade | Fix warehouse yard | The trade book counts only goods that really exist in the warehouse yard. |
 | Wall Attachment | Fix blocked attachment | Items that attach to walls go on a free spot of a wall even when the item in your hand touches something. |
@@ -123,7 +121,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 
 ¹ "Fix reaching behind furniture" requires "Fix items falling out of crates" to be enabled.
 
-² Changes to "Fix carried items vanishing" and "Fix sound direction" take effect when the game starts.
+² Changes to "Fix carried items vanishing" take effect when the game starts.
 
 ³ "Fix moored boats coming loose" can't tie back boats that already came loose and were saved that way. Moor them again, and the fix keeps them tied from then on while it is on.
 

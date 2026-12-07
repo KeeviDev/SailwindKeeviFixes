@@ -28,7 +28,6 @@ namespace KeeviFixes
                 ModConfig.Bind(Config);
                 LogSettings();
                 ApplyHarmonyPatches();
-                RaiseSpatializerVoices();
             }
             catch (Exception ex)
             {
@@ -37,19 +36,6 @@ namespace KeeviFixes
             }
 
             Log.LogInfo(string.Format("{0} v{1} loaded.", PLUGIN_NAME, PLUGIN_VERSION));
-        }
-
-        private static void RaiseSpatializerVoices()
-        {
-            try
-            {
-                if (FixGuard.IsOn(ModConfig.FixSoundDirection))
-                    SpatializerVoices.Raise();
-            }
-            catch (Exception ex)
-            {
-                FixGuard.Stop(ModConfig.FixSoundDirection, ex);
-            }
         }
 
         private void OnApplicationFocus(bool hasFocus)
