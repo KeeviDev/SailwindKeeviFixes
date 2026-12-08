@@ -26,6 +26,8 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixDroppingAfterPickup { get; private set; }
 
+        public static ConfigEntry<bool> FixDroppingInMenus { get; private set; }
+
         public static ConfigEntry<bool> FixDroppingWhileInteracting { get; private set; }
 
         public static ConfigEntry<bool> FixReachingThroughWalls { get; private set; }
@@ -135,6 +137,14 @@ namespace KeeviFixes.Configuration
                 true,
                 new ConfigDescription(
                     "Fixes being unable to drop or throw an item you picked up in front of another one."));
+
+            FixDroppingInMenus = config.Bind(
+                AllItemsSection,
+                "Fix dropping in menus",
+                true,
+                new ConfigDescription(
+                    "Fixes the item you hold falling when you click a button in a menu, e.g. the inventory or the " +
+                    "trade book."));
 
             FixDroppingWhileInteracting = config.Bind(
                 AllItemsSection,

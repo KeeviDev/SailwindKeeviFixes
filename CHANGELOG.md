@@ -24,6 +24,7 @@
 - On a moving boat, the items you look at are no longer missed for a moment or swapped for the item next to them ("Fix aiming on moving boats" in "All Items")
   - If aiming still misses with the default "Ray correction" mode, try "Body correction", which costs a little more performance
 - The throw button no longer does nothing while you look at something you can use, such as a table, a winch or a hook ("Fix throwing" in "All Items")
+- The item you hold no longer falls when you click a button in a menu, e.g. the inventory or the trade book ("Fix dropping in menus" in "All Items")
 - New v1.0 game bug where goods placed in the warehouse yard may not be listed in the trade book in some cases ("Fix warehouse yard" in "Trade")
 - New v1.0 game bug where goods may be sold in the trade book even after you moved them onto your boat using the cart at some ports ("Fix warehouse yard" in "Trade")
 - Pots and kettles hung above a stove no longer end up on it while you sleep, or show on their hook while they can only be picked up on the stove ("Fix stoves taking hung items" in "Hooks")

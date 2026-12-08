@@ -15,6 +15,7 @@
 - On a moving boat, it could be hard to aim the look ray at the right item: it could miss the item or pick the wrong one.
 - Items that attach to walls could not be put on a free spot of a wall when the item in hand touched something.
 - The throw button did nothing while the player looked at something they could use.
+- Clicking a button in a menu, e.g. the inventory or the trade book, dropped the held item.
 - Items could be picked up and used through boat walls, decks and ceilings.
 - Big items rotated around a point at their base or edge instead of their centre.
 - Cutting or chopping an item that had been lying on the boat for a while shook the boat with a thud.
@@ -82,6 +83,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 |---|---|---|
 | All Items | Fix aiming on moving boats | On a moving boat, the item you look at stays selected. |
 | All Items | Fix dropping after pickup | Items picked up in front of others can be dropped right away. |
+| All Items | Fix dropping in menus | Clicking in a menu no longer drops the item you hold. |
 | All Items | Fix dropping while interacting | Climbing a ladder or pressing a button no longer drops what you hold. |
 | All Items | Fix reaching through walls | No picking up or using items through boat walls, decks and ceilings. |
 | All Items | Fix throwing | The throw button always throws what you hold. |
