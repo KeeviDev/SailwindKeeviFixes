@@ -18,7 +18,7 @@
 - Clicking a button in a menu, e.g. the inventory or the trade book, dropped the held item.
 - Items could be picked up and used through boat walls, decks and ceilings.
 - Big items rotated around a point at their base or edge instead of their centre.
-- Cutting or chopping an item that had been lying on the boat for a while shook the boat with a thud.
+- Chopping a shelf or a drying rack lying on the boat shook it with a thud.
 - Cut pieces and chopped firewood appeared at one end or at the bottom of the item, so they could fall through the deck or push each other apart.
 - When a fish bit, a fishing rod on a hook or lying on the deck swung out of its place, its handle left the hook, and picking it up still meant aiming at where it had been.
 - Saving stopped when an item could not be saved.
@@ -96,7 +96,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Boats | Fix mooring line length | Mooring lines keep the length you gave them. |
 | Crates | Fix items falling out of crates | Items stay in their crate after loading or coming back. |
 | Crates | Fix stoves taking crate items | Stoves no longer take food and firewood from an open crate. |
-| Cutting and Chopping | Fix boat shaking | Cutting or chopping no longer shakes the boat. |
+| Cutting and Chopping | Fix boat shaking | Chopping shelves and drying racks no longer shakes the boat. |
 | Cutting and Chopping | Fix piece placement | Cut pieces no longer fly apart or fall through the deck, and chopped firewood lies in a neat pile. |
 | Fishing | Fix fishing rods turning | Rods on hooks or the deck stay in place when a fish bites. |
 | Furniture | Fix charting kit placement | The charting kit goes on tables and other furniture. |

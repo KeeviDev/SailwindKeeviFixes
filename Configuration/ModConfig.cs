@@ -254,8 +254,7 @@ namespace KeeviFixes.Configuration
                 "Fix boat shaking",
                 true,
                 new ConfigDescription(
-                    "Fixes the boat shaking with a thud when you cut or chop something lying on it, such as a fish " +
-                    "or a barrel."));
+                    "Fixes the boat shaking with a thud when you chop a shelf or a drying rack lying on it."));
             LegacyConfig.CarryOver(
                 config,
                 new ConfigDefinition(LegacyKnivesSection, "Fix boat shaking when cutting"),

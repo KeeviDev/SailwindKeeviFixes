@@ -99,7 +99,7 @@
     <Compile Include="Patches\CrateStoveItemsPatches.cs" />
     <Compile Include="Patches\CutPiecesPatches.cs" />
     <Compile Include="Patches\DestroyedItemRegistrationPatches.cs" />
-    <Compile Include="Patches\DestroyedItemTwinPatch.cs" />
+    <Compile Include="Patches\DestroyedItemSubcollidersPatch.cs" />
     <Compile Include="Patches\FailedLoadPatches.cs" />
     <Compile Include="Patches\FailedSavePatch.cs" />
     <Compile Include="Patches\FishingRodRollPatches.cs" />
