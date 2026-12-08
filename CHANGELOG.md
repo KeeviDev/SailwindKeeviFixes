@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.0] - 2026-12-08
+
+Supports Sailwind 1.0 and newer
+
 ### Added
 
 - Save repair warning: when loading removes saved objects that can't be loaded, the game pauses and shows what was removed, so you can keep playing, keep playing with saving suppressed to investigate what happened in game, or quit without saving
@@ -116,6 +120,7 @@
 - The map and other items no longer stay selected after charting or menus
 - Every fix has its own switch in the config, grouped into sections
 
+[1.2.0]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.2.0
 [1.1.0]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.1.0
 [1.0.4]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.0.4
 [1.0.3]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.0.3
