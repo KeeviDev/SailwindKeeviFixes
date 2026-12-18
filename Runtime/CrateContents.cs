@@ -71,6 +71,31 @@ namespace KeeviFixes.Runtime
             item.position = crate.position;
         }
 
+        /// <summary>
+        /// Turns the items in <paramref name="cachedItems"/> stored in a crate that is neither loaded, other than as a
+        /// copy left behind (see <see cref="SaveParents.IsLeftBehind"/>), nor in any cache into loose items.
+        /// </summary>
+        public static void FreeItemsOfMissingCrates(BoatLocalItems owner, List<SavePrefabData> cachedItems)
+        {
+            if (cachedItems == null || !FixGuard.IsOn(ModConfig.FixItemsFallingOutOfCrates))
+                return;
+
+            HashSet<int> existing = ExistingInstanceIds();
+            List<SavePrefabData> freed = cachedItems
+                .Where(item => item != null && item.crateId > 0 && !existing.Contains(item.crateId))
+                .ToList();
+            if (freed.Count == 0)
+                return;
+
+            foreach (SavePrefabData item in freed)
+                item.crateId = 0;
+
+            Plugin.Log.LogInfo(string.Format(
+                "{0}: took {1} cached item(s) out of crates that no longer exist.",
+                owner.name,
+                freed.Count));
+        }
+
         /// <summary>Gives every item stored in a loaded crate that crate's save parent.</summary>
         public static void MatchCrateParents()
         {
@@ -153,6 +178,27 @@ namespace KeeviFixes.Runtime
             }
 
             return savedById;
+        }
+
+        private static HashSet<int> ExistingInstanceIds()
+        {
+            var ids = new HashSet<int>();
+            foreach (SaveablePrefab saveable in SaveLoadManager.instance.GetCurrentPrefabs())
+            {
+                if (saveable != null && !SaveParents.IsLeftBehind(saveable.GetParentObject()))
+                    ids.Add(saveable.instanceId);
+            }
+
+            foreach (SaveableObject owner in SaveLoadManager.instance.GetCurrentObjects())
+            {
+                List<SavePrefabData> cache = owner != null && owner.localItems != null
+                    ? owner.localItems.GetCachedItems()
+                    : null;
+                if (cache != null)
+                    ids.UnionWith(cache.Where(item => item != null).Select(item => item.instanceId));
+            }
+
+            return ids;
         }
     }
 }

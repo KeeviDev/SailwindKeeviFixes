@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using KeeviFixes.Configuration;
 using KeeviFixes.Runtime;
@@ -14,14 +16,18 @@ namespace KeeviFixes.Patches
     {
         private const string ReadSaveMethod = "LoadNeeds";
         private const string CacheMethod = "CacheCurrentItems";
+        private const string SpawnCacheMethod = "SpawnCachedItems";
 
         /// <summary>Skips these patches, with a warning, when the game lacks the members they rely on.</summary>
         private static bool Prepare()
         {
+            FieldInfo cache = AccessTools.Field(typeof(BoatLocalItems), "cachedItems");
             bool supported = AccessTools.Method(typeof(SaveLoadManager), ReadSaveMethod) != null
                 && AccessTools.Method(typeof(SaveLoadManager), nameof(SaveLoadManager.SaveGame)) != null
                 && AccessTools.Method(typeof(BoatLocalItems), CacheMethod) != null
-                && AccessTools.Method(typeof(BoatLocalItems), nameof(BoatLocalItems.CacheItemsOnSinking)) != null;
+                && AccessTools.Method(typeof(BoatLocalItems), nameof(BoatLocalItems.CacheItemsOnSinking)) != null
+                && AccessTools.Method(typeof(BoatLocalItems), SpawnCacheMethod) != null
+                && cache != null && cache.FieldType == typeof(List<SavePrefabData>);
             if (!supported)
             {
                 Plugin.Log.LogWarning(
@@ -82,6 +88,25 @@ namespace KeeviFixes.Patches
             try
             {
                 CrateContents.MatchCrateParents();
+            }
+            catch (Exception ex)
+            {
+                FixGuard.Stop(ModConfig.FixItemsFallingOutOfCrates, ex);
+            }
+        }
+
+        /// <summary>
+        /// Frees the cached items whose crate no longer exists before the cache spawns, after the other prefixes on the
+        /// spawn have changed the cache.
+        /// </summary>
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(BoatLocalItems), SpawnCacheMethod)]
+        [HarmonyPriority(Priority.Low)]
+        private static void BeforeSpawnCache(BoatLocalItems __instance, List<SavePrefabData> ___cachedItems)
+        {
+            try
+            {
+                CrateContents.FreeItemsOfMissingCrates(__instance, ___cachedItems);
             }
             catch (Exception ex)
             {

@@ -3,6 +3,7 @@
 ### Fixed
 
 - Items on a sunk boat are no longer lost when you save and load before recovering it (caused by "Fix failed loads" and "Fix items falling out of crates")
+- Other fixes related to recovering a sunk boat
 
 ## [1.2.0] - 2026-12-08
 
