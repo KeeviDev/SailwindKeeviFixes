@@ -32,7 +32,7 @@ namespace KeeviFixes.Runtime
 
             PickupableBoatMooringRope line = saveable.GetComponent<PickupableBoatMooringRope>();
             if (line != null && !line.IsMoored())
-                LoadedLines[line] = new LoadedLine(saveable.sceneIndex, ToShiftingWorld(line.transform.position), data.extraValue);
+                LoadedLines[line] = new LoadedLine(saveable.sceneIndex, ToShiftingWorld(line.transform.position));
         }
 
         /// <summary>
@@ -133,17 +133,14 @@ namespace KeeviFixes.Runtime
         }
 
         /// <summary>
-        /// Returns the length saved for a loaded line: from <paramref name="savedLengths"/> when the save has them,
-        /// otherwise from the line's extra value; 0 when the save holds none or one above
-        /// <see cref="LongestSavedLength"/>.
+        /// Returns the length <paramref name="savedLengths"/> holds for a loaded line, or 0 when it holds none or one
+        /// above <see cref="LongestSavedLength"/>.
         /// </summary>
         private static float SavedLength(LoadedLine loaded, Dictionary<int, float> savedLengths)
         {
             float length;
-            if (savedLengths == null)
-                length = loaded.ExtraValueLength;
-            else if (!savedLengths.TryGetValue(loaded.SceneIndex, out length))
-                length = 0f;
+            if (savedLengths == null || !savedLengths.TryGetValue(loaded.SceneIndex, out length))
+                return 0f;
 
             return length <= LongestSavedLength ? length : 0f;
         }
@@ -160,28 +157,24 @@ namespace KeeviFixes.Runtime
             /// <summary>Holds where the line's end was loaded, in the space of the shifting world.</summary>
             public readonly Vector3 SavedEnd;
 
-            /// <summary>Holds the length the save keeps in the line's extra value, or 0 when it keeps none.</summary>
-            public readonly float ExtraValueLength;
-
             /// <summary>Holds the length to give the line when it is tied back, or 0 to measure it from its boat.</summary>
             public readonly float SavedLength;
 
-            public LoadedLine(int sceneIndex, Vector3 savedEnd, float extraValueLength)
-                : this(sceneIndex, savedEnd, extraValueLength, 0f)
+            public LoadedLine(int sceneIndex, Vector3 savedEnd)
+                : this(sceneIndex, savedEnd, 0f)
             {
             }
 
-            private LoadedLine(int sceneIndex, Vector3 savedEnd, float extraValueLength, float savedLength)
+            private LoadedLine(int sceneIndex, Vector3 savedEnd, float savedLength)
             {
                 SceneIndex = sceneIndex;
                 SavedEnd = savedEnd;
-                ExtraValueLength = extraValueLength;
                 SavedLength = savedLength;
             }
 
             public LoadedLine WithLength(float savedLength)
             {
-                return new LoadedLine(SceneIndex, SavedEnd, ExtraValueLength, savedLength);
+                return new LoadedLine(SceneIndex, SavedEnd, savedLength);
             }
 
             /// <summary>

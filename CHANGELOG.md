@@ -1,5 +1,9 @@
 # Changelog
 
+### Removed
+
+- Reading of legacy mooring line lengths from a game save field
+
 ### Fixed
 
 - Items on a sunk boat are no longer lost when you save and load before recovering it (caused by "Fix failed loads" and "Fix items falling out of crates")
