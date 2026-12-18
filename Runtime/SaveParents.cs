@@ -5,6 +5,8 @@ namespace KeeviFixes.Runtime
     {
         public const int Loose = -1;
 
+        public const int Sunk = -3;
+
         /// <summary>
         /// Returns whether <paramref name="parent"/> marks a copy left behind: an item the game destroys because its
         /// boat or house cached it or because it sank with its boat.
