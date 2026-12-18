@@ -169,6 +169,7 @@
     <Compile Include="Runtime\RemovedObject.cs" />
     <Compile Include="Runtime\SavedItem.cs" />
     <Compile Include="Runtime\SavedObjectOrigin.cs" />
+    <Compile Include="Runtime\SaveParents.cs" />
     <Compile Include="Runtime\SavePlaces.cs" />
     <Compile Include="Runtime\SaveRepair.cs" />
     <Compile Include="Runtime\SaveRepairButton.cs" />

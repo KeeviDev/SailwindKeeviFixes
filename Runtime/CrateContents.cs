@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using KeeviFixes.Configuration;
 
 namespace KeeviFixes.Runtime
@@ -9,12 +10,11 @@ namespace KeeviFixes.Runtime
     /// </summary>
     internal static class CrateContents
     {
-        /// <summary>The lowest save parent of an item that is not being cached or sunk with its boat.</summary>
-        private const int LooseParent = -1;
-
         /// <summary>
         /// Gives every stored item in <paramref name="savedItems"/> its crate's save parent and position, and turns the
-        /// stored items whose crate is not in the list into loose items.
+        /// stored items whose crate has no entry in the list into loose items. A copy left behind, as
+        /// <see cref="SaveParents.IsLeftBehind"/> marks it, is neither moved as a stored item nor taken for a crate, and
+        /// a stored item whose crate is in the list only as such a copy keeps its crate.
         /// </summary>
         public static void RepairSave(List<SavePrefabData> savedItems)
         {
@@ -22,24 +22,30 @@ namespace KeeviFixes.Runtime
                 return;
 
             Dictionary<int, SavePrefabData> savedById = IndexByInstanceId(savedItems);
+            var leftBehindIds = new HashSet<int>(savedItems
+                .Where(saved => saved != null && SaveParents.IsLeftBehind(saved.itemParentObject))
+                .Select(saved => saved.instanceId));
             int rejoined = 0;
             int freed = 0;
             foreach (SavePrefabData item in savedItems)
             {
-                if (item == null || item.crateId <= 0)
+                if (item == null || item.crateId <= 0 || SaveParents.IsLeftBehind(item.itemParentObject))
                     continue;
 
                 SavePrefabData crate;
-                if (!savedById.TryGetValue(item.crateId, out crate))
+                if (savedById.TryGetValue(item.crateId, out crate))
+                {
+                    if (item.itemParentObject != crate.itemParentObject)
+                    {
+                        JoinCrate(item, crate);
+                        rejoined++;
+                    }
+                }
+                else if (!leftBehindIds.Contains(item.crateId))
                 {
                     SaveRepair.ReportTakenOutOfCrate(item);
                     item.crateId = 0;
                     freed++;
-                }
-                else if (item.itemParentObject != crate.itemParentObject)
-                {
-                    JoinCrate(item, crate);
-                    rejoined++;
                 }
             }
 
@@ -73,7 +79,7 @@ namespace KeeviFixes.Runtime
 
             foreach (SaveablePrefab saveable in SaveLoadManager.instance.GetCurrentPrefabs())
             {
-                if (saveable == null || saveable.GetParentObject() < LooseParent)
+                if (saveable == null || SaveParents.IsLeftBehind(saveable.GetParentObject()))
                     continue;
 
                 CrateInventory crate = saveable.GetComponent<CrateInventory>();
@@ -98,7 +104,7 @@ namespace KeeviFixes.Runtime
                 return;
 
             int parent = crateSaveable.GetParentObject();
-            if (parent == previousParent || parent < LooseParent)
+            if (parent == previousParent || SaveParents.IsLeftBehind(parent))
                 return;
 
             foreach (ShipItem item in inventory.containedItems)
@@ -131,7 +137,7 @@ namespace KeeviFixes.Runtime
                     continue;
 
                 SaveablePrefab saveable = item.GetComponent<SaveablePrefab>();
-                if (saveable != null && saveable.GetParentObject() >= LooseParent)
+                if (saveable != null && !SaveParents.IsLeftBehind(saveable.GetParentObject()))
                     saveable.SetParentObject(parent);
             }
         }
@@ -141,7 +147,8 @@ namespace KeeviFixes.Runtime
             var savedById = new Dictionary<int, SavePrefabData>();
             foreach (SavePrefabData saved in savedItems)
             {
-                if (saved != null && !savedById.ContainsKey(saved.instanceId))
+                if (saved != null && !SaveParents.IsLeftBehind(saved.itemParentObject)
+                    && !savedById.ContainsKey(saved.instanceId))
                     savedById.Add(saved.instanceId, saved);
             }
 

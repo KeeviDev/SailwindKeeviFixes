@@ -1,5 +1,9 @@
 # Changelog
 
+### Fixed
+
+- Items on a sunk boat are no longer lost when you save and load before recovering it (caused by "Fix failed loads" and "Fix items falling out of crates")
+
 ## [1.2.0] - 2026-12-08
 
 Supports Sailwind 1.0 and newer
