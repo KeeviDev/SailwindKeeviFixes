@@ -45,6 +45,8 @@
 - The islands shown in the main menu stayed loaded while a save loaded, adding work and sounds no one could hear to the end of loading.
 - Pausing while operating the bilge pump knocked its handle off its axis.
 
+*Check out **[Deft Hands](https://github.com/KeeviDev/SailwindDeftHands)** if you're looking for intuitive, smooth item rotation and a better item placement experience.*
+
 ## Save repair
 
 While a save loads, Keevi Fixes repairs corrupted data and removes from it what the game can't load: items, boats and some other saved things that no longer exist in the game, such as after removing a mod, items that fail to load, and second copies of the same item. It also repairs broken price data.
@@ -58,12 +60,6 @@ When something is removed for good, the game pauses and a warning shows a short 
 Repairs alone, and everything when "Skip repair dialog" is on, are shown in a notification instead. You can find more details on what was removed in the BepInEx log.
 
 > **Important:** seeing the warning once after removing a mod is expected, but if it shows up after every load, this may indicate that some mod is breaking or duplicating items in the save.
-
-## Rotation around the centre of big items
-
-In the base game, rotating a crate, barrel or piece of furniture swings it around a point at its base or edge, so it lurches across your view instead of turning in place. With Keevi Fixes it turns around its own middle, just like you'd expect.
-
-Pair it with **[Deft Hands](https://github.com/KeeviDev/SailwindDeftHands)** and rotating items becomes a different game.
 
 ## Installation
 
