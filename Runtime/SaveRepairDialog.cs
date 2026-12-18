@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
@@ -27,6 +28,9 @@ namespace KeeviFixes.Runtime
         private const float ButtonTextRoom = 0.85f;
         private const float MenuDrop = 1.1f;
         private const float MenuDistance = 1.3f;
+        private const float SlideDistance = 4f;
+        private const float SlideSeconds = 0.3f;
+        private const float LongestSlideStep = 1f / 30f;
 
         private const string Title = "Save repair";
 
@@ -39,9 +43,16 @@ namespace KeeviFixes.Runtime
         private static readonly AccessTools.FieldRef<StartMenu, GameObject> SettingsUi =
             AccessTools.FieldRefAccess<StartMenu, GameObject>("settingsUI");
 
+        private static readonly FieldInfo SettingsMid = AccessTools.Field(typeof(StartMenu), "settingsMid");
+
+        private static readonly Vector3 SlideOffset = Vector3.down * SlideDistance;
+
         private static SaveRepairDialog instance;
 
         private StartMenu menu;
+        private Transform panel;
+        private Vector3 panelRest;
+        private bool sliding;
         private bool paused;
         private float pausedTimeScale;
         private bool lookWasEnabled;
@@ -90,6 +101,7 @@ namespace KeeviFixes.Runtime
 
             instance = dialog;
             dialog.Pause();
+            dialog.SlideIn();
             return true;
         }
 
@@ -101,7 +113,7 @@ namespace KeeviFixes.Runtime
         private void Build(SaveRepairReport report, Templates templates)
         {
             transform.localScale = menu.transform.lossyScale;
-            Transform panel = new GameObject("panel") { layer = gameObject.layer }.transform;
+            panel = new GameObject("panel") { layer = gameObject.layer }.transform;
             panel.SetParent(transform, false);
             panel.localPosition = templates.Settings.localPosition;
             panel.localRotation = templates.Settings.localRotation;
@@ -132,6 +144,7 @@ namespace KeeviFixes.Runtime
 
             ShrinkParchment(parchment, panel, buttonsY - ParchmentBelowButtons);
             PlaceInFrontOfPlayer();
+            panelRest = panel.localPosition;
         }
 
         private static GameObject AddButton(GameObject template, Transform panel, float x, string label, Action pressed)
@@ -290,28 +303,81 @@ namespace KeeviFixes.Runtime
 
         private void Continue()
         {
+            if (sliding)
+                return;
+
             Plugin.Log.LogInfo("The player continued after the save repair.");
             Close();
         }
 
         private void SuppressAndContinue()
         {
+            if (sliding)
+                return;
+
             SaveSuppression.TurnOn();
             Close();
         }
 
         private void Quit()
         {
+            if (sliding)
+                return;
+
             Plugin.Log.LogInfo("The player quit without saving after the save repair.");
             SaveSuppression.TurnOn();
             Application.Quit();
         }
 
+        private void SlideIn()
+        {
+            panel.localPosition = panelRest + SlideOffset;
+            StartCoroutine(Slide(panelRest, null));
+        }
+
         private void Close()
+        {
+            StartCoroutine(Slide(panelRest + SlideOffset, Finish));
+        }
+
+        private void Finish()
         {
             Resume();
             instance = null;
             Destroy(gameObject);
+        }
+
+        /// <summary>
+        /// Moves the dialog's panel to <paramref name="target"/> with the easing of the game's settings menu, in real
+        /// time, ignores button presses until it arrives, then calls <paramref name="arrived"/>.
+        /// </summary>
+        private IEnumerator Slide(Vector3 target, Action arrived)
+        {
+            sliding = true;
+            Vector3 start = panel.localPosition;
+            for (float time = 0f; time < SlideSeconds; time += Mathf.Min(Time.unscaledDeltaTime, LongestSlideStep))
+            {
+                panel.localPosition = Vector3.Lerp(start, target, ExponentialInOut(time / SlideSeconds));
+                yield return null;
+            }
+
+            panel.localPosition = target;
+            Physics.SyncTransforms();
+            sliding = false;
+            arrived?.Invoke();
+        }
+
+        /// <summary>
+        /// Returns how far, from 0 to 1, the exponential in-out easing of the game's settings menu has gone when
+        /// <paramref name="progress"/> of its time has passed.
+        /// </summary>
+        private static float ExponentialInOut(float progress)
+        {
+            float halves = progress * 2f;
+            if (halves < 1f)
+                return Mathf.Pow(2f, 10f * (halves - 1f)) / 2f;
+
+            return (2f - Mathf.Pow(2f, -10f * (halves - 1f))) / 2f;
         }
 
         private void Resume()
@@ -366,7 +432,8 @@ namespace KeeviFixes.Runtime
             public GameObject Button { get; }
 
             /// <summary>
-            /// Returns the parts of the settings menu of <paramref name="menu"/>, or null when one of them is missing.
+            /// Returns the parts of the settings menu of <paramref name="menu"/>, taken from its middle panel when the
+            /// game has one, or null when one of them is missing.
             /// </summary>
             public static Templates Find(StartMenu menu)
             {
@@ -374,10 +441,11 @@ namespace KeeviFixes.Runtime
                 if (settings == null)
                     return null;
 
-                Transform parchment = settings.transform.Find("bg");
-                Transform banner = settings.transform.Find("bg (1)");
-                Transform text = settings.transform.Find("text (1)");
-                Transform button = settings.transform.Find("button back");
+                Transform parts = PartsOf(menu, settings.transform);
+                Transform parchment = parts.Find("bg");
+                Transform banner = parts.Find("bg (1)");
+                Transform text = parts.Find("text (1)");
+                Transform button = parts.Find("button back");
                 bool complete = parchment != null && banner != null && text != null && button != null
                     && parchment.GetComponent<Renderer>() != null
                     && banner.GetComponentInChildren<TextMesh>(true) != null
@@ -393,6 +461,12 @@ namespace KeeviFixes.Runtime
                     banner.gameObject,
                     text.gameObject,
                     button.gameObject);
+            }
+
+            private static Transform PartsOf(StartMenu menu, Transform settings)
+            {
+                Transform middle = SettingsMid != null ? SettingsMid.GetValue(menu) as Transform : null;
+                return middle != null ? middle : settings;
             }
         }
     }

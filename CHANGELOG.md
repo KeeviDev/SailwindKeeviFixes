@@ -8,6 +8,7 @@
 
 - Items on a sunk boat are no longer lost when you save and load before recovering it (caused by "Fix failed loads" and "Fix items falling out of crates")
 - Other fixes related to recovering a sunk boat
+- Save repair warning UI works again on Sailwind v1.0.3 and newer; it now slides in with the same animation as the game's menu
 
 ## [1.2.0] - 2026-12-08
 
