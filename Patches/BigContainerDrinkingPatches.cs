@@ -89,7 +89,7 @@ namespace KeeviFixes.Patches
                 }
                 catch (Exception ex)
                 {
-                    FixGuard.Stop(ModConfig.FixBarrelsAfterDrinking, ex);
+                    FixGuard.ReportError(ModConfig.FixBarrelsAfterDrinking, ex);
                 }
             }
         }
