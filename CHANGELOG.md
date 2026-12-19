@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.0] - 2026-12-19
+
+Supports Sailwind 1.0.3 and newer
+
 ### Removed
 
 - Reading of legacy mooring line lengths from a game save field
@@ -131,6 +135,7 @@ Supports Sailwind 1.0 and newer
 - The map and other items no longer stay selected after charting or menus
 - Every fix has its own switch in the config, grouped into sections
 
+[1.3.0]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.3.0
 [1.2.0]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.2.0
 [1.1.0]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.1.0
 [1.0.4]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.0.4
