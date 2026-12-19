@@ -7,9 +7,9 @@
 ## What it fixes
 
 - Lines drawn on some maps disappeared after loading.
-- Moored boats came loose and drifted away after loading a save away from them, or after coming back to them.
-- Mooring lines were tightened or loosened to wherever the boat happened to be after loading, pausing or coming back to the boat.
-- An item picked up directly in front of another item could not be dropped or thrown until the player looked away.
+- Moored boats came untied or stayed tied to a point underground and drifted away after coming back to them.
+- Mooring lines changed their length after loading, pausing or coming back to the boat.
+- An item picked up directly in front of another item could not be dropped until the player looked away.
 - Climbing a boat ladder, or releasing any other button after it stopped being targeted, dropped the held item.
 - On a moving boat, the preview of items that attach to walls jittered, and the items landed away from where it showed.
 - On a moving boat, it could be hard to aim the look ray at the right item: it could miss the item or pick the wrong one.
@@ -19,14 +19,14 @@
 - Items could be picked up and used through boat walls, decks and ceilings.
 - Big items rotated around a point at their base or edge instead of their centre.
 - Chopping a shelf or a drying rack lying on the boat shook it with a thud.
-- Cut pieces and chopped firewood appeared at one end or at the bottom of the item, so they could fall through the deck or push each other apart.
-- When a fish bit, a fishing rod on a hook or lying on the deck swung out of its place, its handle left the hook, and picking it up still meant aiming at where it had been.
+- Cut pieces and chopped firewood could fall through the deck or push each other apart.
+- When a fish bit, a fishing rod on a hook or lying in the world swung out of its place.
 - Saving stopped when an item could not be saved.
 - Loading got stuck or duplicated items when an item or boat in the save could not be loaded.
-- Items hung on ceiling hooks, such as pots or Windicators anemometers, fell off after loading a save or returning to the boat.
+- Some items hung on ceiling hooks fell off after loading a save or returning to the boat.
 - Hung items slowly rotated relative to the boat while it rocked in waves.
 - Pots and kettles hung above a stove ended up on it after sleeping, or were shown on their hook but could only be picked up on the stove.
-- Small items that fell behind or under nailed furniture, such as a table or a bed, could not be picked up.
+- Small items that fell behind or under nailed furniture could not be picked up.
 - Items jittered in some cases when placed on furniture, because the look ray hit their parts.
 - Items stored in a crate ended up outside it or went missing from it after loading a save or coming back to the boat.
 - Food and firewood in an open crate could be pulled into a nearby stove or smoker.
@@ -36,8 +36,8 @@
 - A barrel taken from the cart, or right-clicked before being picked up, was held like a small item.
 - After drinking from a barrel, it stayed held like a small item.
 - The click that switched to the game window from another window was registered in the game, for example dropping the held item.
-- Food, pipes, pots and kettles gave off a puff of smoke when they appeared, such as in shops or after loading a save.
-- After charting, the map stayed selected: it remained outlined through walls and opened again when the charting kit was placed next to it. Other items and buttons could stay selected after menus as well, such as a winch after a pause.
+- Food, pipes, pots and kettles gave off a puff of smoke when they appeared.
+- Items and buttons could stay selected after charting or menus.
 - The charting kit could not be placed on tables and other furniture.
 - Big items may vanish in some cases while being carried.
 - While an item was held, controls hints could name the wrong action.

@@ -218,7 +218,8 @@ namespace KeeviFixes.Configuration
                 "Fix moored boats coming loose",
                 true,
                 new ConfigDescription(
-                    "Fixes moored boats coming loose and drifting away after loading a save or coming back to them."));
+                    "Fixes moored boats coming untied or tied to a point underground and drifting away after coming " +
+                    "back to them."));
 
             FixMooringLineLength = config.Bind(
                 BoatsSection,
