@@ -64,7 +64,12 @@ Repairs alone, and everything when "Skip repair dialog" is on, are shown in a no
 
 ## Installation
 
-**With a mod manager:** grab Keevi Fixes from Thunderstore with r2modman or Thunderstore Mod Manager — BepInEx comes along automatically.
+**Requirements:** Sailwind 1.0.3 or newer and [BepInEx 5](https://github.com/BepInEx/BepInEx/releases).
+
+**With a mod manager** (BepInEx comes along automatically):
+
+- r2modman or Thunderstore Mod Manager: grab Keevi Fixes from Thunderstore.
+- [Sailwind Mod Synchronizer](https://github.com/foxyv/SailwindModSynchronizer): add Keevi Fixes to a mod pack from the catalog and launch the game with that pack.
 
 **By hand:**
 
