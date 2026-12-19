@@ -70,6 +70,8 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixHeldItemTurningInMenus { get; private set; }
 
+        public static ConfigEntry<bool> FixHeldItemHints { get; private set; }
+
         public static ConfigEntry<bool> FixLeftoverControlsHint { get; private set; }
 
         public static ConfigEntry<bool> FixStuckClicks { get; private set; }
@@ -348,6 +350,14 @@ namespace KeeviFixes.Configuration
                 new ConfigDescription(
                     "Fixes the scroll wheel turning or moving the item you hold while you are in a menu or the map " +
                     "view."));
+
+            FixHeldItemHints = config.Bind(
+                InterfaceSection,
+                "Fix held item hints",
+                true,
+                new ConfigDescription(
+                    "Fixes controls hints that name the wrong action while you hold an item, such as pick up and " +
+                    "open on a crate."));
 
             FixLeftoverControlsHint = config.Bind(
                 InterfaceSection,

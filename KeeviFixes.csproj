@@ -105,6 +105,7 @@
     <Compile Include="Patches\FishingRodRollPatches.cs" />
     <Compile Include="Patches\FocusClickPatches.cs" />
     <Compile Include="Patches\FurniturePlacingPatch.cs" />
+    <Compile Include="Patches\HeldItemHintsPatches.cs" />
     <Compile Include="Patches\FurnitureReachPatches.cs" />
     <Compile Include="Patches\MenuIslandsPatches.cs" />
     <Compile Include="Patches\HangingYawPatches.cs" />
@@ -152,6 +153,7 @@
     <Compile Include="Runtime\FocusClick.cs" />
     <Compile Include="Runtime\FurnitureReach.cs" />
     <Compile Include="Runtime\GoPointerFields.cs" />
+    <Compile Include="Runtime\HeldItemHints.cs" />
     <Compile Include="Runtime\HeldItemLook.cs" />
     <Compile Include="Runtime\HeldItemScrollGate.cs" />
     <Compile Include="Runtime\HungItemRehang.cs" />
