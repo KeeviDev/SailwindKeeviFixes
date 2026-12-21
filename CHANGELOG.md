@@ -1,5 +1,7 @@
 # Changelog
 
+## [1.3.1] - 2026-12-21
+
 ### Changed
 
 - "Fix moored boats coming loose" is now "Fix moorings" and keeps the value you set; it now mainly fixes mooring lines that don't hold the boat, which still happens in the game, and also repairs mooring lines broken in saves made with older versions of the game or the mod
@@ -143,6 +145,7 @@ Supports Sailwind 1.0 and newer
 - The map and other items no longer stay selected after charting or menus
 - Every fix has its own switch in the config, grouped into sections
 
+[1.3.1]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.3.1
 [1.3.0]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.3.0
 [1.2.0]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.2.0
 [1.1.0]: https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.1.0
