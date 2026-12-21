@@ -6,8 +6,8 @@ namespace KeeviFixes.Runtime
 {
     /// <summary>
     /// Keeps the length a mooring line was tied or set to when its boat wakes up, unless the boat lies farther away,
-    /// and takes in the slack as the boat comes closer. Gives a line loaded as tied its saved length when it is tied
-    /// back to the cleat under its saved end.
+    /// and takes in the slack as the boat comes closer. Gives a line loaded as tied the length it was saved with when
+    /// it is tied back to the cleat under its saved end.
     /// </summary>
     internal static class MooringLineLength
     {
@@ -19,11 +19,23 @@ namespace KeeviFixes.Runtime
         private static readonly Dictionary<PickupableBoatMooringRope, float> KeptLengths =
             new Dictionary<PickupableBoatMooringRope, float>();
 
+        private static readonly HashSet<PickupableBoatMooringRope> LoadedTies =
+            new HashSet<PickupableBoatMooringRope>();
+
         private static readonly Dictionary<PickupableBoatMooringRope, LoadedLine> LoadedLines =
             new Dictionary<PickupableBoatMooringRope, LoadedLine>();
 
+        private static bool isLoading;
+
+        /// <summary>Marks the start of loading a save; must run before the game loads any line.</summary>
+        public static void BeforeLoadGame()
+        {
+            isLoading = true;
+        }
+
         /// <summary>
-        /// Remembers a line the game has just loaded as tied and left untied, with where its end was saved.
+        /// Remembers a line the game has just loaded as tied, with where its end was saved, unless it was tied before
+        /// the save loaded.
         /// </summary>
         public static void OnLoaded(SaveableObject saveable, SaveObjectData data)
         {
@@ -31,28 +43,17 @@ namespace KeeviFixes.Runtime
                 return;
 
             PickupableBoatMooringRope line = saveable.GetComponent<PickupableBoatMooringRope>();
-            if (line != null && !line.IsMoored())
-                LoadedLines[line] = new LoadedLine(saveable.sceneIndex, ToShiftingWorld(line.transform.position));
+            if (line == null || (line.IsMoored() && !LoadedTies.Contains(line)))
+                return;
+
+            Vector3 savedEnd = (Vector3)data.position + FloatingOriginManager.instance.outCurrentOffset;
+            LoadedLines[line] = new LoadedLine(saveable.sceneIndex, ToShiftingWorld(savedEnd));
         }
 
         /// <summary>
-        /// Looks up the saved length of every line remembered while loading. Must run at the end of loading, before
-        /// any of those lines is tied again.
-        /// </summary>
-        public static void AfterLoadGame()
-        {
-            Dictionary<int, float> savedLengths = MooringLineSave.IsSupported ? MooringLineSave.Read() : null;
-            foreach (PickupableBoatMooringRope line in new List<PickupableBoatMooringRope>(LoadedLines.Keys))
-            {
-                LoadedLine loaded = LoadedLines[line];
-                LoadedLines[line] = loaded.WithLength(SavedLength(loaded, savedLengths));
-            }
-        }
-
-        /// <summary>
-        /// Remembers the length of a line just tied. A line loaded as tied and tied back to the cleat under its saved
-        /// end gets the length it was saved with, applied on its boat's next awake update; any other line keeps the
-        /// length it was tied with.
+        /// Remembers the length of a line just tied. A line loaded as tied and first tied to the cleat under its
+        /// saved end gets the length it was saved with, applied on its boat's next awake update; a line tied while
+        /// the save loads gets its length from <see cref="AfterLoadGame"/>.
         /// </summary>
         public static void OnTied(PickupableBoatMooringRope line)
         {
@@ -60,19 +61,44 @@ namespace KeeviFixes.Runtime
             if (spring == null)
                 return;
 
-            LoadedLine loaded;
-            if (LoadedLines.TryGetValue(line, out loaded))
+            if (isLoading)
             {
-                LoadedLines.Remove(line);
-                if (loaded.IsUnder(ToShiftingWorld(spring.transform.position)))
-                {
-                    SetKeptLength(line, loaded.SavedLength);
-                    MooringLineFields.IsLengthDue(line) = true;
-                    return;
-                }
+                LoadedTies.Add(line);
+                return;
             }
 
-            SetKeptLength(line, spring.maxDistance);
+            if (!TryKeepSavedLength(line, spring))
+                SetKeptLength(line, spring.maxDistance);
+        }
+
+        /// <summary>
+        /// Looks up the saved length of every line loaded as tied, and gives each line tied while the save loaded
+        /// its saved length, or no kept length when it has none, applied on its boat's next awake update. Must run at
+        /// the end of loading, after every line the load ties is tied.
+        /// </summary>
+        public static void AfterLoadGame()
+        {
+            try
+            {
+                Dictionary<int, float> savedLengths = MooringLineSave.IsSupported ? MooringLineSave.Read() : null;
+                foreach (PickupableBoatMooringRope line in new List<PickupableBoatMooringRope>(LoadedLines.Keys))
+                    LoadedLines[line] = LoadedLines[line].WithLength(SavedLength(LoadedLines[line], savedLengths));
+
+                foreach (PickupableBoatMooringRope line in LoadedTies)
+                {
+                    SpringJoint spring = line != null ? MooringLineFields.MooredSpring(line) : null;
+                    if (spring == null || TryKeepSavedLength(line, spring))
+                        continue;
+
+                    KeptLengths.Remove(line);
+                    MooringLineFields.IsLengthDue(line) = true;
+                }
+            }
+            finally
+            {
+                LoadedTies.Clear();
+                isLoading = false;
+            }
         }
 
         /// <summary>
@@ -86,19 +112,20 @@ namespace KeeviFixes.Runtime
         }
 
         /// <summary>
-        /// Gives a tied line whose boat has just woken up its kept length, or the boat's distance when that is longer.
-        /// Must run before the line's own update.
+        /// Gives a tied line whose boat has just woken up its kept length, or the boat's distance when that is longer
+        /// or no length is kept. Must run before the line's own update.
         /// </summary>
         public static void OnBoatWoken(PickupableBoatMooringRope line, SpringJoint spring)
         {
-            float distance = MooringLineFields.MeasureDistance(line);
-            float kept = KeptLength(line);
-            if (!FixGuard.IsOn(ModConfig.FixMooringLineLength) || kept <= 0f)
+            float distance = MooringLineFields.MeasureDistance(line, spring);
+            if (!FixGuard.IsOn(ModConfig.FixMooringLineLength))
             {
                 SetKeptLength(line, distance);
                 return;
             }
 
+            float kept = KeptLength(line) > 0f ? KeptLength(line) : distance;
+            SetKeptLength(line, kept);
             MooringLineFields.IsLengthDue(line) = false;
             MooringLineFields.SetLength(line, spring, Mathf.Max(kept, distance));
         }
@@ -113,7 +140,7 @@ namespace KeeviFixes.Runtime
             if (!FixGuard.IsOn(ModConfig.FixMooringLineLength) || kept <= 0f || spring.maxDistance <= kept + Tolerance)
                 return;
 
-            float distance = MooringLineFields.MeasureDistance(line);
+            float distance = MooringLineFields.MeasureDistance(line, spring);
             if (distance < spring.maxDistance)
                 MooringLineFields.SetLength(line, spring, Mathf.Max(kept, distance));
         }
@@ -130,6 +157,26 @@ namespace KeeviFixes.Runtime
         private static void SetKeptLength(PickupableBoatMooringRope line, float length)
         {
             KeptLengths[line] = length;
+        }
+
+        /// <summary>
+        /// Gives a line loaded as tied, on its first tie since, the length it was saved with when it is tied to the
+        /// cleat under its saved end and a saved length is known, applied on its boat's next awake update.
+        /// </summary>
+        /// <returns>Whether the line got its saved length.</returns>
+        private static bool TryKeepSavedLength(PickupableBoatMooringRope line, SpringJoint spring)
+        {
+            LoadedLine loaded;
+            if (!LoadedLines.TryGetValue(line, out loaded))
+                return false;
+
+            LoadedLines.Remove(line);
+            if (loaded.SavedLength <= 0f || !loaded.IsUnder(ToShiftingWorld(spring.transform.position)))
+                return false;
+
+            SetKeptLength(line, loaded.SavedLength);
+            MooringLineFields.IsLengthDue(line) = true;
+            return true;
         }
 
         /// <summary>
@@ -154,10 +201,10 @@ namespace KeeviFixes.Runtime
         {
             public readonly int SceneIndex;
 
-            /// <summary>Holds where the line's end was loaded, in the space of the shifting world.</summary>
+            /// <summary>Holds where the line's end was saved, in the space of the shifting world.</summary>
             public readonly Vector3 SavedEnd;
 
-            /// <summary>Holds the length to give the line when it is tied back, or 0 to measure it from its boat.</summary>
+            /// <summary>Holds the length the line was saved with, or 0 when none is known.</summary>
             public readonly float SavedLength;
 
             public LoadedLine(int sceneIndex, Vector3 savedEnd)

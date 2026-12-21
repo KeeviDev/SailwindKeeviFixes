@@ -7,7 +7,7 @@
 ## What it fixes
 
 - Lines drawn on some maps disappeared after loading.
-- Moored boats came untied or stayed tied to a point underground and drifted away after coming back to them.
+- Mooring lines did not hold the boat, stayed tied to a point underground or disappeared.
 - Mooring lines changed their length after loading, pausing or coming back to the boat.
 - An item picked up directly in front of another item could not be dropped until the player looked away.
 - Climbing a boat ladder, or releasing any other button after it stopped being targeted, dropped the held item.
@@ -94,8 +94,8 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Big Items | Fix carried items vanishing ² | Big items no longer vanish while you carry them. |
 | Big Items | Fix rotation center | Big items turn around their middle, and their name and controls hint show there. |
 | Boats | Fix bilge pump handle | Pausing no longer breaks the bilge pump handle. |
-| Boats | Fix moored boats coming loose ³ | Moored boats stay tied after loading or coming back. |
 | Boats | Fix mooring line length | Mooring lines keep the length you gave them. |
+| Boats | Fix moorings | Moored boats stay tied, and mooring lines no longer end up in the wrong place or disappear. |
 | Crates | Fix items falling out of crates | Items stay in their crate after loading or coming back. |
 | Crates | Fix stoves taking crate items | Stoves no longer take food and firewood from an open crate. |
 | Cutting and Chopping | Fix boat shaking | Chopping shelves and drying racks no longer shakes the boat. |
@@ -116,7 +116,7 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 | Saving and Loading | Fix failed loads | Loading keeps working when an item or boat in the save can't be loaded. |
 | Saving and Loading | Fix failed saves | Saving keeps working when an item can't be saved. |
 | Saving and Loading | Fix menu islands staying loaded | Lighter end of loading, without sounds no one can hear. |
-| Saving and Loading | Skip repair dialog ⁴ | Shows what loading removed in a notification instead of the warning. |
+| Saving and Loading | Skip repair dialog ³ | Shows what loading removed in a notification instead of the warning. |
 | Small Items | Fix inventory items vanishing | Items in your inventory no longer vanish after sailing away. |
 | Small Items | Fix smoke on item spawn | Food, pipes, pots and kettles no longer puff smoke when they appear. |
 | Trade | Fix trade book trading | Buying or selling in the trade book no longer does nothing but change the price. |
@@ -128,6 +128,4 @@ Every fix is on by default and can be switched off on its own. Change them in `B
 
 ² Changes to "Fix carried items vanishing" take effect when the game starts.
 
-³ "Fix moored boats coming loose" can't tie back boats that already came loose and were saved that way. Moor them again, and the fix keeps them tied from then on while it is on.
-
-⁴ "Skip repair dialog" is off by default, and works only while "Fix failed loads" is on.
+³ "Skip repair dialog" is off by default, and works only while "Fix failed loads" is on.

@@ -1,4 +1,3 @@
-using System;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
@@ -19,6 +18,10 @@ namespace KeeviFixes.Runtime
         public static readonly AccessTools.FieldRef<PickupableBoatMooringRope, Transform> HomeParent =
             Find<Transform>("initialParent");
 
+        /// <summary>The line's place aboard, in the space of <see cref="HomeParent"/>.</summary>
+        public static readonly AccessTools.FieldRef<PickupableBoatMooringRope, Vector3> HomePosition =
+            Find<Vector3>("initialPos");
+
         /// <summary>
         /// Whether the line's boat was asleep when the line last updated; the line measures its length again on the
         /// boat's first awake update while this is set.
@@ -26,13 +29,10 @@ namespace KeeviFixes.Runtime
         public static readonly AccessTools.FieldRef<PickupableBoatMooringRope, bool> IsLengthDue =
             Find<bool>("wasKinematic");
 
-        private static readonly Func<PickupableBoatMooringRope, float> CurrentDistanceSquared =
-            FindDistanceMeasure();
-
         /// <summary>Whether the game has every one of these members.</summary>
         public static bool AreFound
         {
-            get { return MooredSpring != null && HomeParent != null && IsLengthDue != null && CurrentDistanceSquared != null; }
+            get { return MooredSpring != null && HomeParent != null && HomePosition != null && IsLengthDue != null; }
         }
 
         /// <summary>
@@ -45,10 +45,11 @@ namespace KeeviFixes.Runtime
             return boat != null && !boat.isKinematic ? spring : null;
         }
 
-        /// <summary>Returns how far the tied line's end is from its place aboard.</summary>
-        public static float MeasureDistance(PickupableBoatMooringRope line)
+        /// <summary>Returns how far the cleat of <paramref name="spring"/> is from the line's place aboard.</summary>
+        public static float MeasureDistance(PickupableBoatMooringRope line, SpringJoint spring)
         {
-            return Mathf.Sqrt(CurrentDistanceSquared(line));
+            Vector3 home = HomeParent(line).TransformPoint(HomePosition(line));
+            return Vector3.Distance(spring.transform.position, home);
         }
 
         /// <summary>
@@ -69,14 +70,6 @@ namespace KeeviFixes.Runtime
             FieldInfo field = AccessTools.Field(typeof(PickupableBoatMooringRope), name);
             return field != null && field.FieldType == typeof(T)
                 ? AccessTools.FieldRefAccess<PickupableBoatMooringRope, T>(field)
-                : null;
-        }
-
-        private static Func<PickupableBoatMooringRope, float> FindDistanceMeasure()
-        {
-            MethodInfo method = AccessTools.Method(typeof(PickupableBoatMooringRope), "GetCurrentDistanceSquared");
-            return method != null && !method.IsStatic && method.ReturnType == typeof(float) && method.GetParameters().Length == 0
-                ? (Func<PickupableBoatMooringRope, float>)Delegate.CreateDelegate(typeof(Func<PickupableBoatMooringRope, float>), method)
                 : null;
         }
     }

@@ -123,6 +123,7 @@
     <Compile Include="Patches\MissedClickReleasePatch.cs" />
     <Compile Include="Patches\ModOriginsPatches.cs" />
     <Compile Include="Patches\MooringLineSavePatch.cs" />
+    <Compile Include="Patches\MooringNumberPatch.cs" />
     <Compile Include="Patches\MooringPatches.cs" />
     <Compile Include="Patches\NotificationFitPatch.cs" />
     <Compile Include="Patches\PickupLookTargetPatches.cs" />
@@ -165,6 +166,7 @@
     <Compile Include="Runtime\MooringLineFields.cs" />
     <Compile Include="Runtime\MooringLineLength.cs" />
     <Compile Include="Runtime\MooringLineSave.cs" />
+    <Compile Include="Runtime\MooringNumbers.cs" />
     <Compile Include="Runtime\MooringRetie.cs" />
     <Compile Include="Runtime\MovingBoatLook.cs" />
     <Compile Include="Runtime\NotificationFit.cs" />

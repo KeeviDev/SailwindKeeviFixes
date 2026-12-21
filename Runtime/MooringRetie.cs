@@ -22,7 +22,7 @@ namespace KeeviFixes.Runtime
 
         private static bool IsEnabled
         {
-            get { return FixGuard.IsOn(ModConfig.FixMooredBoatsComingLoose); }
+            get { return FixGuard.IsOn(ModConfig.FixMoorings); }
         }
 
         /// <summary>
@@ -179,10 +179,18 @@ namespace KeeviFixes.Runtime
                 : null;
         }
 
+        /// <summary>Puts the line back in its place aboard and marks it as untied for the next save.</summary>
         private static void ReturnAboard(PickupableBoatMooringRope line)
         {
             line.transform.parent = MooringLineFields.HomeParent(line);
             line.ResetRopePos();
+            SaveableObject saveable = line.GetComponent<SaveableObject>();
+            if (saveable != null)
+            {
+                saveable.extraSetting = false;
+                saveable.extraValue = 0f;
+            }
+
             Plugin.Log.LogWarning(string.Format(
                 "Found no free cleat under the loaded mooring line {0} of {1}, so it goes back aboard.",
                 line.name,

@@ -44,7 +44,7 @@ namespace KeeviFixes.Configuration
 
         public static ConfigEntry<bool> FixBilgePumpHandle { get; private set; }
 
-        public static ConfigEntry<bool> FixMooredBoatsComingLoose { get; private set; }
+        public static ConfigEntry<bool> FixMoorings { get; private set; }
 
         public static ConfigEntry<bool> FixMooringLineLength { get; private set; }
 
@@ -213,21 +213,24 @@ namespace KeeviFixes.Configuration
                 true,
                 new ConfigDescription("Fixes the bilge pump handle breaking when you pause while holding it."));
 
-            FixMooredBoatsComingLoose = config.Bind(
+            FixMoorings = config.Bind(
                 BoatsSection,
-                "Fix moored boats coming loose",
+                "Fix moorings",
                 true,
                 new ConfigDescription(
-                    "Fixes moored boats coming untied or tied to a point underground and drifting away after coming " +
-                    "back to them."));
+                    "Fixes mooring lines that don't hold the boat, are tied underground or disappear."));
+            LegacyConfig.CarryOver(
+                config,
+                new ConfigDefinition(BoatsSection, "Fix moored boats coming loose"),
+                FixMoorings);
 
             FixMooringLineLength = config.Bind(
                 BoatsSection,
                 "Fix mooring line length",
                 true,
                 new ConfigDescription(
-                    "Fixes mooring lines changing their length after loading a save, pausing or coming back to the " +
-                    "boat."));
+                    "Fixes mooring lines changing the length you gave them after loading a save, pausing or coming " +
+                    "back to the boat."));
         }
 
         private static void BindCrates(ConfigFile config)

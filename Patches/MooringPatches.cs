@@ -42,7 +42,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixMooredBoatsComingLoose, ex);
+                FixGuard.Stop(ModConfig.FixMoorings, ex);
             }
 
             try
@@ -55,10 +55,26 @@ namespace KeeviFixes.Patches
             }
         }
 
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(SaveLoadManager), nameof(SaveLoadManager.LoadGame))]
+        private static void BeforeLoadGame()
+        {
+            MooringLineLength.BeforeLoadGame();
+        }
+
         [HarmonyPostfix]
         [HarmonyPatch(typeof(SaveLoadManager), nameof(SaveLoadManager.LoadGame))]
         private static void AfterLoadGame()
         {
+            try
+            {
+                MooringRetie.AfterLoadGame();
+            }
+            catch (Exception ex)
+            {
+                FixGuard.Stop(ModConfig.FixMoorings, ex);
+            }
+
             try
             {
                 MooringLineLength.AfterLoadGame();
@@ -66,15 +82,6 @@ namespace KeeviFixes.Patches
             catch (Exception ex)
             {
                 FixGuard.Stop(ModConfig.FixMooringLineLength, ex);
-            }
-
-            try
-            {
-                MooringRetie.AfterLoadGame();
-            }
-            catch (Exception ex)
-            {
-                FixGuard.Stop(ModConfig.FixMooredBoatsComingLoose, ex);
             }
         }
 
@@ -88,7 +95,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixMooredBoatsComingLoose, ex);
+                FixGuard.Stop(ModConfig.FixMoorings, ex);
             }
 
             try
@@ -143,7 +150,7 @@ namespace KeeviFixes.Patches
             }
             catch (Exception ex)
             {
-                FixGuard.Stop(ModConfig.FixMooredBoatsComingLoose, ex);
+                FixGuard.Stop(ModConfig.FixMoorings, ex);
             }
 
             try

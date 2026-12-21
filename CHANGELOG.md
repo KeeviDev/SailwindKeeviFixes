@@ -1,5 +1,13 @@
 # Changelog
 
+### Changed
+
+- "Fix moored boats coming loose" is now "Fix moorings" and keeps the value you set; it now mainly fixes mooring lines that don't hold the boat, which still happens in the game, and also repairs mooring lines broken in saves made with older versions of the game or the mod
+
+### Fixed
+
+- Mooring lines no longer get much longer after loading a save since the Sailwind v1.0.5 update, letting moored boats drift ("Fix mooring line length")
+
 ## [1.3.0] - 2026-12-19
 
 Supports Sailwind 1.0.3 and newer
